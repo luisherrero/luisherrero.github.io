@@ -869,6 +869,19 @@ html.lenis, html.lenis body { height: auto; }
   .board__list li { grid-template-columns: 7.5rem minmax(0, 1fr) 2.5rem; }
 }
 
+/* Phones: no descriptor swap on the column names (no hover there), and a step up in text size */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  html.js .panel__label-hover { display: none; }
+  html.js .stage .panel .panel__label-rest { transform: none !important; opacity: 1 !important; }
+  :root {
+    --t-xs: 0.8125rem;   /* labels 13px (was 12) */
+    --t-sm: 0.9375rem;   /* small 15px (was 14) */
+    --t-base: 1.0625rem; /* body 17px (was 16) */
+    --t-lg: 1.375rem;    /* lead 22px (was 20) */
+    --ts-intro-size: 1.125rem; /* About 18px (was 17) */
+  }
+}
+
 @layer astro.images {
 :where([data-astro-image]) {
   height: auto;
