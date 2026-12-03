@@ -562,6 +562,7 @@ html:has(.case)::-webkit-scrollbar { display: none; }
 .case-metrics { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-6); border-top: 1px solid var(--c-line); padding-top: var(--s-6); }
 
 .case-metrics dd { margin: var(--s-2) 0 0; color: var(--c-paper-dim); max-width: 24ch; }
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) { .case-metrics dd { max-width: none; } } /* phones: one line under each figure when it fits */
 /* Next case study: name (section-title size) on the left, its picture on the right */
 .case-next { border-top: 1px solid var(--c-line); background: var(--bg-next); } /* the transition curtain's colour: the next page starts here */
 .case-next__link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--s-7); align-items: center; min-height: 60svh; }
@@ -903,6 +904,7 @@ html, body { background-color: var(--c-ink-600); }
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
   :root { --ts-nav-size: 1.0625rem; }
 }
+
 @layer astro.images {
 :where([data-astro-image]) {
   height: auto;
