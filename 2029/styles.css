@@ -466,7 +466,9 @@ html.js .index__stage {
 
 
 /* ---------- Curtain (page transitions) ---------- */
-.curtain { position: fixed; inset: 0; z-index: 80; display: flex; pointer-events: none; }
+.curtain { position: fixed; inset: 0; z-index: 80; display: flex; pointer-events: none; visibility: hidden; }
+/* only there while a page change is running: hidden, it can't tint the phone's status and tool bars */
+html.is-entering .curtain, .curtain.is-active { visibility: visible; }
 .curtain span { flex: 1; background: var(--c-ink-900); transform: scaleY(0); transform-origin: 50% 0%; border-left: 1px solid var(--c-line); }
 html.is-entering .curtain span { transform: scaleY(1); }
 /* arriving from a cut-out in the Work list: the cover matches the veil we left on, not the dark bars */
@@ -487,8 +489,8 @@ html.is-entering-cut .curtain { display: none; } /* arriving from a cut-out: the
      left border; stacked layout (mobile): 1px down, past its top border. */
   padding: var(--bar-top) calc(var(--gutter) - 1px) var(--s-5) calc(var(--gutter) + 1px);
 }
-.case-header::before { content: ''; position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none; opacity: 0;
-  background: linear-gradient(180deg, rgb(var(--bg-bar-rgb) / 0.94) 35%, rgb(var(--bg-bar-rgb) / 0)); transition: opacity 400ms var(--ease-out); }
+.case-header::before { content: ''; position: absolute; inset: 0 0 -4rem; z-index: -1; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, rgb(var(--bg-bar-rgb) / 0.97) 0%, rgb(var(--bg-bar-rgb) / 0.94) 55%, rgb(var(--bg-bar-rgb) / 0) 100%); transition: opacity 400ms var(--ease-out); }
 .case-header.is-solid::before { opacity: 1; }
 html:not(.js) .case-header { position: static; }
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
@@ -873,12 +875,20 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
   html.js .panel__label-hover { display: none; }
   html.js .stage .panel .panel__label-rest { transform: none !important; opacity: 1 !important; }
+  /* Body at 18px and the whole scale ×1.125 around it, so the hierarchy holds */
   :root {
-    --t-xs: 0.8125rem;   /* labels 13px (was 12) */
-    --t-sm: 0.9375rem;   /* small 15px (was 14) */
-    --t-base: 1.0625rem; /* body 17px (was 16) */
-    --t-lg: 1.375rem;    /* lead 22px (was 20) */
-    --ts-intro-size: 1.125rem; /* About 18px (was 17) */
+    --t-xs: 0.8125rem;                              /* labels 13px */
+    --t-sm: 1rem;                                   /* small 16px */
+    --t-base: 1.125rem;                             /* body 18px */
+    --t-lg: 1.375rem;                               /* lead 22px */
+    --t-xl: clamp(1.875rem, 1.35rem + 2.2vw, 2.25rem);  /* heading ≈31px */
+    --t-2xl: clamp(2.75rem, 1.6rem + 4.6vw, 3.5rem);   /* title ≈45px */
+    --t-3xl: clamp(3.25rem, 1.35rem + 7.6vw, 4.5rem);  /* display ≈55px */
+    --ts-intro-size: 1.1875rem;                     /* About 19px */
+    --ts-body-leading: 1.55;   /* 28px lines for 18px text */
+    --ts-small-leading: 1.45;
+    --ts-lead-leading: 1.28;
+    --ts-heading-leading: 1.1;
   }
 }
 
