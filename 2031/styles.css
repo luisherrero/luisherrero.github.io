@@ -894,6 +894,12 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* Safari 26 (iPhone) no longer reads meta theme-color: it tints the status bar with the background
+   colour of a fixed element at the top of the screen, and the bottom bar with the page background.
+   This 1px strip carries the top colour of the page (invisible: it matches the gradient there);
+   body keeps the bottom colour. */
+.chrome-tint { position: fixed; top: 0; left: 0; right: 0; height: 1px; z-index: 200; pointer-events: none; background-color: var(--c-ink-600); }
+
 @layer astro.images {
 :where([data-astro-image]) {
   height: auto;
