@@ -9,7 +9,7 @@
     
     <meta name="author" content="Luis Herrero">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#2c3134">
+    <meta name="theme-color" content="#3e464a">
     <script>
       // Theme (light / dark) before first paint. Saved by the switch on the home.
       // Opened from disk (file://) some browsers keep storage per file, so there the theme
@@ -19,7 +19,7 @@
         if (file) t = new URLSearchParams(location.search).get('theme');
         if (!t) try { t = localStorage.getItem('lh:theme'); } catch (e) {}
         if (!t) try { t = sessionStorage.getItem('lh:theme'); } catch (e) {}
-        if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f5f4f2'; }
+        if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f8f7f5'; }
         if (file) document.addEventListener('click', function (e) {
           var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
           var u = new URL(a.href, location.href); if (u.protocol !== 'file:') return;
