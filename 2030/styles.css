@@ -875,20 +875,22 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
   html.js .panel__label-hover { display: none; }
   html.js .stage .panel .panel__label-rest { transform: none !important; opacity: 1 !important; }
-  /* Body at 18px and the whole scale ×1.125 around it, so the hierarchy holds */
+  /* Body at 19px and the whole scale ×1.19 around it, so the hierarchy holds; a little more weight on small screens */
   :root {
-    --t-xs: 0.8125rem;                              /* labels 13px */
-    --t-sm: 1rem;                                   /* small 16px */
-    --t-base: 1.125rem;                             /* body 18px */
-    --t-lg: 1.375rem;                               /* lead 22px */
-    --t-xl: clamp(1.875rem, 1.35rem + 2.2vw, 2.25rem);  /* heading ≈31px */
-    --t-2xl: clamp(2.75rem, 1.6rem + 4.6vw, 3.5rem);   /* title ≈45px */
-    --t-3xl: clamp(3.25rem, 1.35rem + 7.6vw, 4.5rem);  /* display ≈55px */
-    --ts-intro-size: 1.1875rem;                     /* About 19px */
-    --ts-body-leading: 1.55;   /* 28px lines for 18px text */
+    --t-xs: 0.875rem;                                   /* labels 14px */
+    --t-sm: 1.0625rem;                                  /* small 17px */
+    --t-base: 1.1875rem;                                /* body 19px */
+    --t-lg: 1.5rem;                                     /* lead 24px */
+    --t-xl: clamp(2rem, 1.45rem + 2.3vw, 2.375rem);     /* heading ≈33px */
+    --t-2xl: clamp(2.875rem, 1.7rem + 4.8vw, 3.75rem);  /* title ≈47px */
+    --t-3xl: clamp(3.375rem, 1.4rem + 8vw, 4.75rem);    /* display ≈56px */
+    --ts-intro-size: 1.25rem;                           /* About 20px */
+    --ts-body-leading: 1.55;   /* ≈29px lines for 19px text */
     --ts-small-leading: 1.45;
     --ts-lead-leading: 1.28;
     --ts-heading-leading: 1.1;
+    --ts-display-weight: 270; --ts-title-weight: 310; --ts-heading-weight: 310;
+    --ts-lead-weight: 370; --ts-body-weight: 380; --ts-small-weight: 380; --ts-label-weight: 470;
   }
 }
 
