@@ -20,6 +20,15 @@
         if (!t) try { t = localStorage.getItem('lh:theme'); } catch (e) {}
         if (!t) try { t = sessionStorage.getItem('lh:theme'); } catch (e) {}
         if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f8f7f5'; }
+        // On the server the address never shows index.html (links are folders: "/", "/plex/").
+        if (!file && /\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+        // From disk a folder link would open a file listing, so links to folders get index.html.
+        if (file) document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('a[href]').forEach(function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            if (u.protocol === 'file:' && /\/$/.test(u.pathname)) { u.pathname += 'index.html'; a.href = u.href; }
+          });
+        });
         if (file) document.addEventListener('click', function (e) {
           var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
           var u = new URL(a.href, location.href); if (u.protocol !== 'file:') return;

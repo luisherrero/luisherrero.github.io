@@ -6,7 +6,6 @@
     <title>Showpal · TV show tracker for iOS · Luis Herrero</title>
     <meta name="description" content="A TV show tracker for iOS that each user can make their own.">
     <link rel="canonical" href="https://luisherrero.es/showpal/">
-    
     <meta name="author" content="Luis Herrero">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#3e464a">
@@ -20,6 +19,15 @@
         if (!t) try { t = localStorage.getItem('lh:theme'); } catch (e) {}
         if (!t) try { t = sessionStorage.getItem('lh:theme'); } catch (e) {}
         if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f8f7f5'; }
+        // On the server the address never shows index.html (links are folders: "/", "/plex/").
+        if (!file && /\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+        // From disk a folder link would open a file listing, so links to folders get index.html.
+        if (file) document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('a[href]').forEach(function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            if (u.protocol === 'file:' && /\/$/.test(u.pathname)) { u.pathname += 'index.html'; a.href = u.href; }
+          });
+        });
         if (file) document.addEventListener('click', function (e) {
           var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
           var u = new URL(a.href, location.href); if (u.protocol !== 'file:') return;
@@ -60,20 +68,23 @@
         setTimeout(function () { d.classList.remove('is-entering'); }, 2500);
       })();
     </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/luishj/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Showpal: TV show tracker for iOS","description":"A TV show tracker for iOS that each user can make their own.","url":"https://luisherrero.es/showpal/","image":"https://luisherrero.es/showpal/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
-  <link rel="stylesheet" href="../styles.css"></head>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
+    <link rel="stylesheet" href="../styles.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Showpal: TV show tracker for iOS","description":"A TV show tracker for iOS that each user can make their own.","url":"https://luisherrero.es/showpal/","image":"https://luisherrero.es/showpal/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
+  </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     
   <header class="case-header">
-    <a href="../index.html" aria-label="Luis Herrero — home"><!-- LH logo (LH-logo.svg), split into its four strokes so the entrance can draw them one by one -->
+    <a href="../" aria-label="Luis Herrero — home"><!-- LH logo (LH-logo.svg), split into its four strokes so the entrance can draw them one by one -->
 <svg class="monogram case-mark" viewBox="1 0 78 117" aria-hidden="true">
   <rect class="m-l1" x="1" y="0" width="14.625" height="117"></rect>
   <rect class="m-l2" x="1" y="102.375" width="48.75" height="14.625"></rect>
   <rect class="m-h1" x="35.125" y="51.1875" width="43.875" height="14.625"></rect>
   <rect class="m-h2" x="64.375" y="0" width="14.625" height="117"></rect>
 </svg></a>
-    <a class="case-close" href="../index.html#work"><span class="close-label">Close</span> <span class="close-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"></path></svg></span></a>
+    <a class="case-close" href="../#work"><span class="close-label">Close</span> <span class="close-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"></path></svg></span></a>
   </header>
 
   <main id="main" class="case" data-case style="--tone:#4a5357">
@@ -83,7 +94,7 @@
           <div class="case-hero__parallax" data-parallax>
             
 
-<img src="images/showpal-device.BBPc7VZF_1Xhgmn.webp" srcset="images/showpal-device.BBPc7VZF_A9TH0.webp 800w, images/showpal-device.BBPc7VZF_1Xhgmn.webp 1040w" alt="Showpal app on an iPhone showing a grid of TV shows with episodes behind" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="1040" height="860">
+<img src="images/showpal-device-1040.webp" srcset="images/showpal-device-800.webp 800w, images/showpal-device-1040.webp 1040w" alt="Showpal app on an iPhone showing a grid of TV shows with episodes behind" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="1040" height="860">
           </div>
         </figure>
         <div class="case-hero__content" data-hero-content>
@@ -102,7 +113,7 @@
       <div class="case-body">
         <p>Showpal is an iOS app to keep track of the shows you’re watching and the episodes you’ve already seen.</p>
 <p>What started as a side project grew into an app downloaded more than 640K times, with over 7K monthly active users and 16 languages. Most of its users are in the USA, China, the UK, Spain and Germany.</p>
-<figure class="case-figure is-wide case-proto case-proto--phone" data-proto="https://embed.figma.com/proto/09oLEsFYiGeH8zjDIKvRA9/ShowPal-Design-File?node-id=608-578&#x26;p=f&#x26;viewport=209%2C25%2C0.18&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;starting-point-node-id=608%3A578&#x26;page-id=0%3A1&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share"><img alt="Showpal home screen with a grid of TV shows" loading="lazy" decoding="async" width="393" height="852" src="images/prototype.DAphI1-a_11RLL7.webp"><a class="case-proto__play" href="https://www.figma.com/proto/09oLEsFYiGeH8zjDIKvRA9/ShowPal-Design-File?node-id=608-578&#x26;p=f&#x26;viewport=209%2C25%2C0.18&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;starting-point-node-id=608%3A578&#x26;page-id=0%3A1&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share" target="_blank" rel="noopener"><span class="case-proto__icon" aria-hidden="true"></span>Play prototype</a></figure>
+<figure class="case-figure is-wide case-proto case-proto--phone" data-proto="https://embed.figma.com/proto/09oLEsFYiGeH8zjDIKvRA9/ShowPal-Design-File?node-id=608-578&#x26;p=f&#x26;viewport=209%2C25%2C0.18&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;starting-point-node-id=608%3A578&#x26;page-id=0%3A1&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share"><img alt="Showpal home screen with a grid of TV shows" loading="lazy" decoding="async" width="393" height="852" src="images/prototype-393.webp"><a class="case-proto__play" href="https://www.figma.com/proto/09oLEsFYiGeH8zjDIKvRA9/ShowPal-Design-File?node-id=608-578&#x26;p=f&#x26;viewport=209%2C25%2C0.18&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;starting-point-node-id=608%3A578&#x26;page-id=0%3A1&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share" target="_blank" rel="noopener"><span class="case-proto__icon" aria-hidden="true"></span>Play prototype</a></figure>
 <section class="chapter" aria-labelledby="the-challenge"><h2 id="the-challenge">The Challenge</h2>
 <p>We launched it in 2013 as iShows, to solve a simple problem: keeping track of the shows you watch and where you are in each one, in an app as enjoyable as the shows themselves.</p>
 <p>The tracking apps of the time worked, but they all looked the same. Our goals were:</p>
@@ -111,7 +122,7 @@
 <li>Let users choose the layout density and a dark or light theme.</li>
 <li>Turn routine tasks, like marking episodes as watched, adding favorites or archiving shows, into quick gestures.</li>
 </ul>
-<figure class="case-figure is-wide"><img alt="Showpal app showing a grid of TV shows" loading="lazy" decoding="async" width="2200" height="1000" src="images/showpal-hero.T_KHw8Ni_Z1DqUT1.webp"></figure>
+<figure class="case-figure is-wide"><img alt="Showpal app showing a grid of TV shows" loading="lazy" decoding="async" width="2200" height="1000" src="images/showpal-hero-2200.webp"></figure>
 </section><section class="chapter" aria-labelledby="research-and-priorities"><h2 id="research-and-priorities">Research and Priorities</h2>
 <p>We interviewed heavy TV viewers to find what bothered them: losing track of episodes, clunky interfaces and apps that weren’t nice to look at. With that, we defined the core journeys and the order of the features.</p>
 </section><section class="chapter" aria-labelledby="design-and-testing"><h2 id="design-and-testing">Design and Testing</h2>
@@ -120,7 +131,7 @@
 </section><section class="chapter" aria-labelledby="sync-and-backend"><h2 id="sync-and-backend">Sync and Backend</h2>
 <p>We integrated the Trakt.tv API, so each user’s viewing history is backed up and available on every device.</p>
 <p>We also built our own backend, able to handle thousands of requests per minute, with an image database that kept the app fast and almost always up to date.</p>
-<figure class="case-figure is-wide"><img alt="Showpal screens in light and dark themes" loading="lazy" decoding="async" width="2416" height="1360" src="images/03.ChQ35t7T_ndFJL.webp"></figure>
+<figure class="case-figure is-wide"><img alt="Showpal screens in light and dark themes" loading="lazy" decoding="async" width="2416" height="1360" src="images/03-2416.webp"></figure>
 </section><section class="chapter" aria-labelledby="growing-with-the-community"><h2 id="growing-with-the-community">Growing with the Community</h2>
 <p>After launch, dozens of feature requests came in. In a public forum, power users proposed translations, sorting options and regional tweaks. That’s how Showpal reached 16 languages.</p>
 </section><section class="chapter" aria-labelledby="results"><h2 id="results">Results</h2>
@@ -168,7 +179,7 @@
     </article>
 
     <nav class="case-plane case-plane--next case-next" aria-label="Next case study">
-      <a class="case-next__link" href="../qvc/index.html">
+      <a class="case-next__link" href="../qvc/">
         <div class="case-next__text">
           <p class="eyebrow">Next case study</p>
           <span class="case-next__title" data-split>QVC+</span>
@@ -177,7 +188,7 @@
         <div class="case-next__media is-cutout is-bleed-right">
           
 
-<img src="../qvc/images/qvc-device.DpftfqGR_ZfmegL.webp" srcset="../qvc/images/qvc-device.DpftfqGR_ZRl7q9.webp 640w, ../qvc/images/qvc-device.DpftfqGR_1UOrAn.webp 1040w, ../qvc/images/qvc-device.DpftfqGR_E4jyB.webp 1600w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="2080" height="1720">
+<img src="../qvc/images/qvc-device-2080.webp" srcset="../qvc/images/qvc-device-640.webp 640w, ../qvc/images/qvc-device-1040.webp 1040w, ../qvc/images/qvc-device-1600.webp 1600w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="2080" height="1720">
         </div>
       </a>
     </nav>

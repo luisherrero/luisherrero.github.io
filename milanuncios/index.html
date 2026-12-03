@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+
+
+
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -6,7 +9,6 @@
     <title>Milanuncios Pro · Self-service purchase flow · Luis Herrero</title>
     <meta name="description" content="Professional sellers can now buy and activate Milanuncios Pro entirely online.">
     <link rel="canonical" href="https://luisherrero.es/milanuncios/">
-    
     <meta name="author" content="Luis Herrero">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#3e464a">
@@ -20,6 +22,15 @@
         if (!t) try { t = localStorage.getItem('lh:theme'); } catch (e) {}
         if (!t) try { t = sessionStorage.getItem('lh:theme'); } catch (e) {}
         if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f8f7f5'; }
+        // On the server the address never shows index.html (links are folders: "/", "/plex/").
+        if (!file && /\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+        // From disk a folder link would open a file listing, so links to folders get index.html.
+        if (file) document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('a[href]').forEach(function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            if (u.protocol === 'file:' && /\/$/.test(u.pathname)) { u.pathname += 'index.html'; a.href = u.href; }
+          });
+        });
         if (file) document.addEventListener('click', function (e) {
           var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
           var u = new URL(a.href, location.href); if (u.protocol !== 'file:') return;
@@ -60,20 +71,23 @@
         setTimeout(function () { d.classList.remove('is-entering'); }, 2500);
       })();
     </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/luishj/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Milanuncios Pro: Self-service purchase flow","description":"Professional sellers can now buy and activate Milanuncios Pro entirely online.","url":"https://luisherrero.es/milanuncios/","image":"https://luisherrero.es/milanuncios/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
-  <link rel="stylesheet" href="../styles.css"></head>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
+    <link rel="stylesheet" href="../styles.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Milanuncios Pro: Self-service purchase flow","description":"Professional sellers can now buy and activate Milanuncios Pro entirely online.","url":"https://luisherrero.es/milanuncios/","image":"https://luisherrero.es/milanuncios/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
+  </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     
   <header class="case-header">
-    <a href="../index.html" aria-label="Luis Herrero — home"><!-- LH logo (LH-logo.svg), split into its four strokes so the entrance can draw them one by one -->
+    <a href="../" aria-label="Luis Herrero — home"><!-- LH logo (LH-logo.svg), split into its four strokes so the entrance can draw them one by one -->
 <svg class="monogram case-mark" viewBox="1 0 78 117" aria-hidden="true">
   <rect class="m-l1" x="1" y="0" width="14.625" height="117"></rect>
   <rect class="m-l2" x="1" y="102.375" width="48.75" height="14.625"></rect>
   <rect class="m-h1" x="35.125" y="51.1875" width="43.875" height="14.625"></rect>
   <rect class="m-h2" x="64.375" y="0" width="14.625" height="117"></rect>
 </svg></a>
-    <a class="case-close" href="../index.html#work"><span class="close-label">Close</span> <span class="close-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"></path></svg></span></a>
+    <a class="case-close" href="../#work"><span class="close-label">Close</span> <span class="close-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"></path></svg></span></a>
   </header>
 
   <main id="main" class="case" data-case style="--tone:#3f4847">
@@ -81,9 +95,8 @@
       <header class="case-plane case-hero case-hero--cutout is-bleed-right">
         <figure class="case-hero__media" data-morph-box>
           <div class="case-hero__parallax" data-parallax>
-            
 
-<img src="images/milanuncios-pro-device.B5Kt9kCG_24xd0q.webp" srcset="images/milanuncios-pro-device.B5Kt9kCG_2inna8.webp 800w, images/milanuncios-pro-device.B5Kt9kCG_Z2YEW1.webp 1280w, images/milanuncios-pro-device.B5Kt9kCG_24xd0q.webp 2080w" alt="Milanuncios Pro self-service flow (placeholder image)" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="2080" height="1720">
+<img src="images/milanuncios-pro-device-2080.webp" srcset="images/milanuncios-pro-device-800.webp 800w, images/milanuncios-pro-device-1280.webp 1280w, images/milanuncios-pro-device-2080.webp 2080w" alt="Milanuncios Pro self-service flow (placeholder image)" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="2080" height="1720">
           </div>
         </figure>
         <div class="case-hero__content" data-hero-content>
@@ -102,12 +115,12 @@
       <div class="case-body">
         <p>Milanuncios Pro is the tool professional sellers use to manage their ads, see how they perform and talk to customers.</p>
 <p>We designed the end-to-end process for professional users to subscribe to Milanuncios Pro online, without going through Customer Support. In its first weeks, it increased the platform’s growth by over 20%.</p>
-<figure class="case-figure is-wide case-proto" data-proto="https://embed.figma.com/proto/ebviuJbl6vOaNK8IM8haaR/New-MA-PRO?node-id=34539-79562&#x26;starting-point-node-id=34539%3A79562&#x26;page-id=33808%3A22153&#x26;scaling=scale-down-width&#x26;content-scaling=fixed&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=luisherrero" style="--proto-w:1440;--proto-h:1200"><img alt="Milanuncios Pro landing page for professionals" loading="lazy" decoding="async" width="1440" height="1200" src="images/prototype.COaF16rZ_ZpwbQX.webp"><a class="case-proto__play" href="https://www.figma.com/proto/ebviuJbl6vOaNK8IM8haaR/New-MA-PRO?node-id=34539-79562&#x26;starting-point-node-id=34539%3A79562&#x26;page-id=33808%3A22153&#x26;scaling=scale-down-width&#x26;content-scaling=fixed&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=luisherrero" target="_blank" rel="noopener"><span class="case-proto__icon" aria-hidden="true"></span>Play prototype</a></figure>
+<figure class="case-figure is-wide case-proto" data-proto="https://embed.figma.com/proto/ebviuJbl6vOaNK8IM8haaR/New-MA-PRO?node-id=34539-79562&#x26;starting-point-node-id=34539%3A79562&#x26;page-id=33808%3A22153&#x26;scaling=scale-down-width&#x26;content-scaling=fixed&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=luisherrero" style="--proto-w:1440;--proto-h:1200"><img alt="Milanuncios Pro landing page for professionals" loading="lazy" decoding="async" width="1440" height="1200" src="images/prototype-1440.webp"><a class="case-proto__play" href="https://www.figma.com/proto/ebviuJbl6vOaNK8IM8haaR/New-MA-PRO?node-id=34539-79562&#x26;starting-point-node-id=34539%3A79562&#x26;page-id=33808%3A22153&#x26;scaling=scale-down-width&#x26;content-scaling=fixed&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=luisherrero" target="_blank" rel="noopener"><span class="case-proto__icon" aria-hidden="true"></span>Play prototype</a></figure>
 <section class="chapter" aria-labelledby="the-challenge"><h2 id="the-challenge">The Challenge</h2>
 <p>Until then, subscribing to Pro meant a phone call with Customer Support. With so many plans and add-ons, agents also had to onboard each new customer by hand, so sign-ups were a bottleneck for growth.</p>
 <p>The challenge was to turn a complex structure of plans, settings and add-ons into a self-service flow that anyone could complete on their own.</p>
 <p>The development team was new and external, so part of my role was to connect them with Adevinta’s internal stakeholders, translating requirements and keeping one product vision from start to finish.</p>
-<figure class="case-figure"><img alt="User flow of the self-service purchase process" loading="lazy" decoding="async" width="2416" height="2484" src="images/02.CkxSRq2h_Zb4paz.webp"></figure>
+<figure class="case-figure"><img alt="User flow of the self-service purchase process" loading="lazy" decoding="async" width="2416" height="2484" src="images/02-2416.webp"></figure>
 </section><section class="chapter" aria-labelledby="defining-the-scope"><h2 id="defining-the-scope">Defining the Scope</h2>
 <p>We started by gathering input from business, marketing, Customer Support and Legal, to agree on goals, technical constraints, customer needs and compliance.</p>
 <p>The first scope was broad: several plan configurations and add-ons that users could combine freely.</p>
@@ -125,7 +138,7 @@
 <li>Recurring billing</li>
 <li>Pro tool access</li>
 </ul>
-<figure class="case-figure"><img alt="Plan selection page with the comparison of plans" loading="lazy" decoding="async" width="2416" height="3600" src="images/03.TCoehZu8_FUwYd.webp"></figure>
+<figure class="case-figure"><img alt="Plan selection page with the comparison of plans" loading="lazy" decoding="async" width="2416" height="3600" src="images/03-2416.webp"></figure>
 </section><section class="chapter" aria-labelledby="beyond-the-flow"><h2 id="beyond-the-flow">Beyond the Flow</h2>
 <p>We customized third-party components, such as the Pay-By-Link payment service, so the whole flow looks and works like the rest of Milanuncios.</p>
 <p>I also worked on the motion design of the video tutorials that help Pro users understand the tool.</p>
@@ -151,16 +164,15 @@
     </article>
 
     <nav class="case-plane case-plane--next case-next" aria-label="Next case study">
-      <a class="case-next__link" href="../plex/index.html">
+      <a class="case-next__link" href="../plex/">
         <div class="case-next__text">
           <p class="eyebrow">Next case study</p>
           <span class="case-next__title" data-split>Plex</span>
           <p class="type-role">Modern layout for TV</p>
         </div>
         <div class="case-next__media is-cutout is-bleed-right">
-          
 
-<img src="../plex/images/plex-device.CZxIgXe4_Z1Svu6F.webp" srcset="../plex/images/plex-device.CZxIgXe4_YwEV8.webp 640w, ../plex/images/plex-device.CZxIgXe4_ZrrHHc.webp 1040w, ../plex/images/plex-device.CZxIgXe4_Z1hO8mD.webp 1600w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="2080" height="1720">
+<img src="../plex/images/plex-device-2080.webp" srcset="../plex/images/plex-device-640.webp 640w, ../plex/images/plex-device-1040.webp 1040w, ../plex/images/plex-device-1600.webp 1600w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="2080" height="1720">
         </div>
       </a>
     </nav>
