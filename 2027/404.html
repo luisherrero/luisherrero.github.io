@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Not found · Luis Herrero</title>
+    <meta name="description" content="Luis Herrero is a Madrid-based senior product designer crafting delightful experiences for start-ups and scale-ups across SaaS, streaming and IoT.">
+    
+    <meta name="robots" content="noindex">
+    <meta name="author" content="Luis Herrero">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#2c3134">
+    <script>
+      // Theme (light / dark) before first paint. Saved by the switch on the home.
+      // Opened from disk (file://) some browsers keep storage per file, so there the theme
+      // also travels in the link (?theme=light) from page to page.
+      (function () {
+        var d = document.documentElement, t = null, file = location.protocol === 'file:';
+        if (file) t = new URLSearchParams(location.search).get('theme');
+        if (!t) try { t = localStorage.getItem('lh:theme'); } catch (e) {}
+        if (!t) try { t = sessionStorage.getItem('lh:theme'); } catch (e) {}
+        if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f5f4f2'; }
+        if (file) document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+          var u = new URL(a.href, location.href); if (u.protocol !== 'file:') return;
+          if (d.getAttribute('data-theme') === 'light') u.searchParams.set('theme', 'light'); else u.searchParams.delete('theme');
+          a.href = u.href;
+        }, true);
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="sitemap" href="/sitemap-index.xml">
+    <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Luis Herrero">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Not found · Luis Herrero">
+    <meta property="og:description" content="Luis Herrero is a Madrid-based senior product designer crafting delightful experiences for start-ups and scale-ups across SaaS, streaming and IoT.">
+    <meta property="og:url" content="https://luisherrero.es/404/">
+    <meta property="og:image" content="https://luisherrero.es/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Not found · Luis Herrero">
+    <meta name="twitter:description" content="Luis Herrero is a Madrid-based senior product designer crafting delightful experiences for start-ups and scale-ups across SaaS, streaming and IoT.">
+    <meta name="twitter:image" content="https://luisherrero.es/images/og.jpg">
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Theme (light / dark) is applied by the script next to meta theme-color, above.
+        try { if (sessionStorage.getItem('lh:t')) d.classList.add('is-entering'); if (sessionStorage.getItem('lh:fly')) d.classList.add('is-entering-cut'); } catch (e) {}
+        // Home loader: logo in the centre until scripts, fonts and images are in (not after an in-site transition)
+        if (d.hasAttribute('data-loader') && !d.classList.contains('is-entering')) {
+          d.classList.add('is-loading');
+          setTimeout(function () { d.classList.remove('is-loading'); }, 8000);
+        }
+        // Safety net: never leave the curtain closed if scripts fail.
+        setTimeout(function () { d.classList.remove('is-entering'); }, 2500);
+      })();
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
+  <link rel="stylesheet" href="/styles.css"></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    
+  <main id="main" class="case-plane case-hero">
+    <!-- LH logo (LH-logo.svg), split into its four strokes so the entrance can draw them one by one -->
+<svg class="monogram" viewBox="1 0 78 117" aria-hidden="true">
+  <rect class="m-l1" x="1" y="0" width="14.625" height="117"></rect>
+  <rect class="m-l2" x="1" y="102.375" width="48.75" height="14.625"></rect>
+  <rect class="m-h1" x="35.125" y="51.1875" width="43.875" height="14.625"></rect>
+  <rect class="m-h2" x="64.375" y="0" width="14.625" height="117"></rect>
+</svg>
+    <h1 class="case-title">Lost in the columns.</h1>
+    <p><a class="link-line" href="/">Back to the index <span class="arrow" aria-hidden="true">→</span></a></p>
+  </main>
+
+    <script src="/app.js" defer></script>
+    <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </body>
+</html>

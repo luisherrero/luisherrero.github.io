@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Plex · Modern layout for TV · Luis Herrero</title>
+    <meta name="description" content="A new browsing layout for the Plex TV apps, crafted around each item's artwork.">
+    <link rel="canonical" href="https://luisherrero.es/plex/">
+    
+    <meta name="author" content="Luis Herrero">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#2c3134">
+    <script>
+      // Theme (light / dark) before first paint. Saved by the switch on the home.
+      // Opened from disk (file://) some browsers keep storage per file, so there the theme
+      // also travels in the link (?theme=light) from page to page.
+      (function () {
+        var d = document.documentElement, t = null, file = location.protocol === 'file:';
+        if (file) t = new URLSearchParams(location.search).get('theme');
+        if (!t) try { t = localStorage.getItem('lh:theme'); } catch (e) {}
+        if (!t) try { t = sessionStorage.getItem('lh:theme'); } catch (e) {}
+        if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f5f4f2'; }
+        if (file) document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+          var u = new URL(a.href, location.href); if (u.protocol !== 'file:') return;
+          if (d.getAttribute('data-theme') === 'light') u.searchParams.set('theme', 'light'); else u.searchParams.delete('theme');
+          a.href = u.href;
+        }, true);
+      })();
+    </script>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="sitemap" href="../sitemap-index.xml">
+    <link rel="preload" href="../fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Luis Herrero">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Plex · Modern layout for TV · Luis Herrero">
+    <meta property="og:description" content="A new browsing layout for the Plex TV apps, crafted around each item's artwork.">
+    <meta property="og:url" content="https://luisherrero.es/plex/">
+    <meta property="og:image" content="https://luisherrero.es/plex/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plex · Modern layout for TV · Luis Herrero">
+    <meta name="twitter:description" content="A new browsing layout for the Plex TV apps, crafted around each item's artwork.">
+    <meta name="twitter:image" content="https://luisherrero.es/plex/images/og.jpg">
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Theme (light / dark) is applied by the script next to meta theme-color, above.
+        try { if (sessionStorage.getItem('lh:t')) d.classList.add('is-entering'); if (sessionStorage.getItem('lh:fly')) d.classList.add('is-entering-cut'); } catch (e) {}
+        // Home loader: logo in the centre until scripts, fonts and images are in (not after an in-site transition)
+        if (d.hasAttribute('data-loader') && !d.classList.contains('is-entering')) {
+          d.classList.add('is-loading');
+          setTimeout(function () { d.classList.remove('is-loading'); }, 8000);
+        }
+        // Safety net: never leave the curtain closed if scripts fail.
+        setTimeout(function () { d.classList.remove('is-entering'); }, 2500);
+      })();
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/luishj/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Plex: Modern layout for TV","description":"A new browsing layout for the Plex TV apps, crafted around each item's artwork.","url":"https://luisherrero.es/plex/","image":"https://luisherrero.es/plex/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
+  <link rel="stylesheet" href="../styles.css"></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    
+  <header class="case-header">
+    <a href="../index.html" aria-label="Luis Herrero — home"><!-- LH logo (LH-logo.svg), split into its four strokes so the entrance can draw them one by one -->
+<svg class="monogram case-mark" viewBox="1 0 78 117" aria-hidden="true">
+  <rect class="m-l1" x="1" y="0" width="14.625" height="117"></rect>
+  <rect class="m-l2" x="1" y="102.375" width="48.75" height="14.625"></rect>
+  <rect class="m-h1" x="35.125" y="51.1875" width="43.875" height="14.625"></rect>
+  <rect class="m-h2" x="64.375" y="0" width="14.625" height="117"></rect>
+</svg></a>
+    <a class="case-close" href="../index.html#work"><span class="close-label">Close</span> <span class="close-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"></path></svg></span></a>
+  </header>
+
+  <main id="main" class="case" data-case style="--tone:#45423d">
+    <article class="case-article" aria-labelledby="case-title">
+      <header class="case-plane case-hero case-hero--cutout is-bleed-right">
+        <figure class="case-hero__media" data-morph-box>
+          <div class="case-hero__parallax" data-parallax>
+            
+
+<img src="images/plex-device.CZxIgXe4_Z1Svu6F.webp" srcset="images/plex-device.CZxIgXe4_2nIJkr.webp 800w, images/plex-device.CZxIgXe4_1vtvga.webp 1280w, images/plex-device.CZxIgXe4_Z1Svu6F.webp 2080w" alt="Plex modern TV layout (placeholder image)" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="2080" height="1720">
+          </div>
+        </figure>
+        <div class="case-hero__content" data-hero-content>
+          <p class="case-hero__kicker eyebrow" data-reveal><span>Case study</span><span aria-hidden="true">—</span><span>Modern layout for TV</span></p>
+          <h1 id="case-title" class="case-title" data-split>Plex</h1>
+          <p class="case-summary" data-reveal>A new browsing layout for the Plex TV apps, crafted around each item&#39;s artwork.</p>
+          <dl class="case-meta" data-reveal>
+            <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+            <div><dt>Platform</dt><dd>TV</dd></div>
+            <div><dt>Timeframe</dt><dd>6 weeks (2 sprints)</dd></div>
+          </dl>
+          <a class="case-visit t-label link-line" href="https://www.plex.tv/" rel="noopener" target="_blank" data-reveal>Visit project<span aria-hidden="true"> ↗</span></a>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <p>Plex brings together free movies and TV, streaming services and people’s own media libraries, on almost any device.</p>
+<p>We redesigned how people browse on the Plex TV apps: a layout closer to other streaming services, easier to use, and the starting point for Themes, a feature we released later.</p>
+<figure class="case-figure is-wide"><video src="media/plex.mp4" poster="media/plex-poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption class="visually-hidden">Browsing the modern layout: backgrounds take the colors of each poster</figcaption></figure>
+<section class="chapter" aria-labelledby="the-challenge"><h2 id="the-challenge">The Challenge</h2>
+<p>Plex shows millions of different posters to a very varied audience, from casual viewers to people who curate huge libraries. We needed a layout that gave the artwork more presence, showed the key information at a glance and adapted to each screen and each user.</p>
+<p>It all had to work from a single codebase, without separate versions for each platform.</p>
+<figure class="case-figure"><img alt="Layout explorations with poster-colored backdrops" loading="lazy" decoding="async" width="2974" height="3000" src="images/02.Defbnv9T_Z5OrGp.webp"></figure>
+</section><section class="chapter" aria-labelledby="defining-the-vision"><h2 id="defining-the-vision">Defining the Vision</h2>
+<p>We wanted the artwork to be the focus, with the key information next to it: genre, ratings and a short synopsis. That way people could decide what to watch with fewer clicks.</p>
+<p>The hardest part was the variety of TVs, with different resolutions and brightness levels, and the variety of habits. So the layout also had to be customizable.</p>
+</section><section class="chapter" aria-labelledby="testing-with-the-community"><h2 id="testing-with-the-community">Testing with the Community</h2>
+<p>We explored several layouts and chose one where the background takes its color from each poster.</p>
+<p>To test it, we used Plex’s “Experimental Features” program, which users join voluntarily. Over several weeks, power users and community members sent more than 350 feedback messages in the forum about contrast, typography and badges.</p>
+</section><section class="chapter" aria-labelledby="short-iterations"><h2 id="short-iterations">Short Iterations</h2>
+<p>In design studio sessions with design and engineering, we grouped the feedback into themes, such as contrast, how readable the metadata was and how smooth the animations felt, and had new builds ready within days.</p>
+<p>Each build went back to the test group, and we kept refining until the artwork and the information were in balance.</p>
+<figure class="case-figure is-wide"><img alt="Plex TV home with the modern, artwork-first layout" loading="lazy" decoding="async" width="2416" height="1360" src="images/01.q84BzeeC_ZDCXGO.webp"></figure>
+</section><section class="chapter" aria-labelledby="settings-and-rollout"><h2 id="settings-and-rollout">Settings and Rollout</h2>
+<p>We added three independent settings, so each person can combine them and set up the layout to their liking.</p>
+<p>We released it first to the team and beta users, and then gradually to everyone on Roku, Apple TV and Android TV.</p>
+</section><section class="chapter" aria-labelledby="results"><h2 id="results">Results</h2>
+<h3 id="familiar-navigation">Familiar Navigation</h3>
+<p>Navigation follows the same patterns as most streaming apps, so there’s very little to learn.</p>
+<h3 id="backgrounds-that-follow-the-artwork">Backgrounds That Follow the Artwork</h3>
+<p>The background takes the main colors of each poster and changes as people browse, with no theming work needed for each title.</p>
+<h3 id="three-settings">Three Settings</h3>
+<p>Each person can go from a high-contrast layout with little information to one fully led by the artwork.</p>
+<p>This work also led to Themes, which we designed and released later.</p>
+</section><section class="chapter" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key Takeaways</h2>
+<h3 id="testing-with-real-users">Testing with Real Users</h3>
+<p>Opening the feature early to the most engaged users gave us fast, honest feedback and kept the design tied to how people actually use Plex.</p>
+<h3 id="letting-users-choose">Letting Users Choose</h3>
+<p>With such different TVs and habits, independent settings worked better than imposing one layout on everyone.</p>
+<h3 id="rolling-out-gradually">Rolling Out Gradually</h3>
+<p>Releasing through experimental features and in phases let us change things quickly without putting the app’s stability at risk.</p></section>
+      </div>
+
+      <section class="case-plane case-plane--metrics" aria-label="Results in numbers">
+          <p class="eyebrow">Results</p>
+          <dl class="case-metrics">
+            <div data-reveal><dt class="num">350+</dt><dd>Feedback messages from the community</dd></div><div data-reveal><dt class="num">3</dt><dd>Independent display settings</dd></div><div data-reveal><dt class="num">2</dt><dd>Sprints from concept to rollout</dd></div>
+          </dl>
+        </section>
+    </article>
+
+    <nav class="case-plane case-plane--next case-next" aria-label="Next case study">
+      <a class="case-next__link" href="../showpal/index.html">
+        <div class="case-next__text">
+          <p class="eyebrow">Next case study</p>
+          <span class="case-next__title" data-split>Showpal</span>
+          <p class="type-role">TV show tracker for iOS</p>
+        </div>
+        <div class="case-next__media is-cutout">
+          
+
+<img src="../showpal/images/showpal-device.BBPc7VZF_1Xhgmn.webp" srcset="../showpal/images/showpal-device.BBPc7VZF_1CCJcd.webp 640w, ../showpal/images/showpal-device.BBPc7VZF_1Xhgmn.webp 1040w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="1040" height="860">
+        </div>
+      </a>
+    </nav>
+  </main>
+
+    <script src="../app.js" defer></script>
+    <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </body>
+</html>
