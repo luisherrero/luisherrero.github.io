@@ -894,11 +894,15 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
-/* Safari 26 (iPhone) no longer reads meta theme-color: it tints the status bar with the background
-   colour of a fixed element at the top of the screen, and the bottom bar with the page background.
-   This 1px strip carries the top colour of the page (invisible: it matches the gradient there);
-   body keeps the bottom colour. */
-.chrome-tint { position: fixed; top: 0; left: 0; right: 0; height: 1px; z-index: 200; pointer-events: none; background-color: var(--c-ink-600); }
+/* Safari 26 (iPhone) no longer reads meta theme-color: it tints the status bar with the page's
+   background COLOUR (the gradient image doesn't count). So the colour is the top of the gradient,
+   and the gradient image still paints the page down to its darker bottom. */
+html, body { background-color: var(--c-ink-600); }
+
+/* Home on phones: the column names (Work, Experience, Referrals, Awards) at 17px */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  :root { --ts-nav-size: 1.0625rem; }
+}
 
 @layer astro.images {
 :where([data-astro-image]) {
