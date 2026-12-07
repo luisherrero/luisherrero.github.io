@@ -38,7 +38,7 @@
     </script>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="sitemap" href="../sitemap-index.xml">
+    <link rel="sitemap" href="../sitemap.xml">
     <link rel="preload" href="../fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Luis Herrero">
@@ -58,7 +58,7 @@
         var d = document.documentElement;
         d.classList.add('js');
         // Theme (light / dark) is applied by the script next to meta theme-color, above.
-        try { if (sessionStorage.getItem('lh:t')) d.classList.add('is-entering'); if (sessionStorage.getItem('lh:fly')) d.classList.add('is-entering-cut'); } catch (e) {}
+        try { if (sessionStorage.getItem('lh:t')) d.classList.add('is-entering'); if (sessionStorage.getItem('lh:fly') || sessionStorage.getItem('lh:t') === 'work') d.classList.add('is-entering-cut'); } catch (e) {}
         // Home loader: logo in the centre until scripts, fonts and images are in (not after an in-site transition)
         if (d.hasAttribute('data-loader') && !d.classList.contains('is-entering')) {
           d.classList.add('is-loading');
@@ -68,7 +68,7 @@
         setTimeout(function () { d.classList.remove('is-entering'); }, 2500);
       })();
     </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
     <link rel="stylesheet" href="../styles.css">
 
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Showpal: TV show tracker for iOS","description":"A TV show tracker for iOS that each user can make their own.","url":"https://luisherrero.es/showpal/","image":"https://luisherrero.es/showpal/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
@@ -111,37 +111,32 @@
       </header>
 
       <div class="case-body">
-        <p>Showpal is an iOS app to keep track of the shows you’re watching and the episodes you’ve already seen.</p>
-<p>What started as a side project grew into an app downloaded more than 640K times, with over 7K monthly active users and 16 languages. Most of its users are in the USA, China, the UK, Spain and Germany.</p>
+        <p>Showpal, formerly known as iShows, is an iOS app to track the shows you watch and follow, and to discover new ones.</p>
+<p>I co-founded it in 2013 and was its lead product designer. The app reached more than 640K downloads, built a large community and drew attention from the press.</p>
 <figure class="case-figure is-wide case-proto case-proto--phone" data-proto="https://embed.figma.com/proto/09oLEsFYiGeH8zjDIKvRA9/ShowPal-Design-File?node-id=608-578&#x26;p=f&#x26;viewport=209%2C25%2C0.18&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;starting-point-node-id=608%3A578&#x26;page-id=0%3A1&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share"><img alt="Showpal home screen with a grid of TV shows" loading="lazy" decoding="async" width="393" height="852" src="images/prototype-393.webp"><a class="case-proto__play" href="https://www.figma.com/proto/09oLEsFYiGeH8zjDIKvRA9/ShowPal-Design-File?node-id=608-578&#x26;p=f&#x26;viewport=209%2C25%2C0.18&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;starting-point-node-id=608%3A578&#x26;page-id=0%3A1&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share" target="_blank" rel="noopener"><span class="case-proto__icon" aria-hidden="true"></span>Play prototype</a></figure>
 <section class="chapter" aria-labelledby="the-challenge"><h2 id="the-challenge">The Challenge</h2>
-<p>We launched it in 2013 as iShows, to solve a simple problem: keeping track of the shows you watch and where you are in each one, in an app as enjoyable as the shows themselves.</p>
-<p>The tracking apps of the time worked, but they all looked the same. Our goals were:</p>
-<ul>
-<li>Make it personal, so people feel the app is theirs.</li>
-<li>Let users choose the layout density and a dark or light theme.</li>
-<li>Turn routine tasks, like marking episodes as watched, adding favorites or archiving shows, into quick gestures.</li>
-</ul>
-<figure class="case-figure is-wide"><img alt="Showpal app showing a grid of TV shows" loading="lazy" decoding="async" width="2200" height="1000" src="images/showpal-hero-2200.webp"></figure>
-</section><section class="chapter" aria-labelledby="research-and-priorities"><h2 id="research-and-priorities">Research and Priorities</h2>
-<p>We interviewed heavy TV viewers to find what bothered them: losing track of episodes, clunky interfaces and apps that weren’t nice to look at. With that, we defined the core journeys and the order of the features.</p>
-</section><section class="chapter" aria-labelledby="design-and-testing"><h2 id="design-and-testing">Design and Testing</h2>
-<p>Early on, we tested different layouts, content densities and gestures as shortcuts for power users. Beta users helped us refine the gestures until they were easy to discover without getting in the way.</p>
-<p>Back in 2013, Showpal was one of the first apps to offer dark and light themes and a customizable layout.</p>
-</section><section class="chapter" aria-labelledby="sync-and-backend"><h2 id="sync-and-backend">Sync and Backend</h2>
-<p>We integrated the Trakt.tv API, so each user’s viewing history is backed up and available on every device.</p>
-<p>We also built our own backend, able to handle thousands of requests per minute, with an image database that kept the app fast and almost always up to date.</p>
-<figure class="case-figure is-wide"><img alt="Showpal screens in light and dark themes" loading="lazy" decoding="async" width="2416" height="1360" src="images/03-2416.webp"></figure>
-</section><section class="chapter" aria-labelledby="growing-with-the-community"><h2 id="growing-with-the-community">Growing with the Community</h2>
-<p>After launch, dozens of feature requests came in. In a public forum, power users proposed translations, sorting options and regional tweaks. That’s how Showpal reached 16 languages.</p>
-</section><section class="chapter" aria-labelledby="results"><h2 id="results">Results</h2>
-<h3 id="640k-downloads-and-7k-monthly-active-users">640K Downloads and 7K Monthly Active Users</h3>
-<p>In App Store reviews and blog posts, people point to the design and how useful the app is as the reasons they keep using it.</p>
+<p>The tracking apps at the time were functional but nearly identical. Interviews with heavy TV viewers kept pointing to the same problems, such as losing track of episodes, clunky interfaces and poor visual quality.</p>
+<p>From that research we set 3 goals. The app had to feel personal, each user had to control layout and theme, and frequent tasks such as marking an episode as watched, adding a favorite or archiving a show had to take a single gesture.</p>
+<figure class="case-figure is-wide"><img alt="iShows on an iPhone next to a coffee and a TV remote, with a grid of shows" loading="lazy" decoding="async" width="1509" height="849" src="images/ishows-1509.webp" srcset="images/ishows-640.webp 640w, images/ishows-1000.webp 1000w, images/ishows-1509.webp 1509w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+<section class="chapter" aria-labelledby="personalization"><h2 id="personalization">Personalization</h2>
+<p>We tested layouts, content densities and gestures as shortcuts for power users. Beta testers helped us tune the gestures until they were easy to discover and never interfered with navigation.</p>
+<p>We added themes in 2013, along with a choice of accent color for the interface and a tint system. With a couple of settings, users could give Showpal many different looks.</p>
+<figure class="case-figure is-wide"><img alt="Showpal screens in light and dark themes" loading="lazy" decoding="async" width="2416" height="1360" src="images/03-2416.webp" srcset="images/03-800.webp 800w, images/03-1200.webp 1200w, images/03-1600.webp 1600w, images/03-2416.webp 2416w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+<section class="chapter" aria-labelledby="sync-and-infrastructure"><h2 id="sync-and-infrastructure">Sync and Infrastructure</h2>
+<p>We integrated the Trakt.tv API to back up each user’s viewing history and sync it across devices. We also built our own backend, able to handle thousands of requests per minute, with an image database that kept the app fast and up to date.</p>
+</section>
+<section class="chapter" aria-labelledby="community"><h2 id="community">Community</h2>
+<p>After launch, feature requests came in through a public forum. Power users contributed translations, sorting options and regional adjustments, and we released the second version of the app in 16 languages.</p>
+</section>
+<section class="chapter" aria-labelledby="results"><h2 id="results">Results</h2>
+<p>App Store reviews and blog posts point to the design and the app’s usefulness as the main reasons users stay. AppAdvice called it “the TV tracker you’ve been waiting for”, and MacStories highlighted its gestures and clean interface.</p>
 <figure class="case-figure is-wide case-board"><div class="board">
     <div class="board__card">
   <p class="board__label">Downloads</p><p class="board__value num">640K</p>
   <svg class="board__spark" viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="board__area" d="M0.0,69.3L1.9,67.8L3.7,69.3L5.6,70.0L7.4,65.5L9.3,58.0L11.1,69.3L13.0,70.0L14.8,70.0L16.7,45.3L18.5,7.0L20.4,52.0L22.2,44.5L24.1,18.3L25.9,35.5L27.8,47.5L29.6,35.5L31.5,50.5L33.3,70.0L35.2,70.0L37.0,70.0L38.9,70.0L40.7,70.0L42.6,70.0L44.4,26.5L46.3,4.0L48.1,30.3L50.0,52.0L51.9,40.8L53.7,50.5L55.6,36.3L57.4,24.3L59.3,32.5L61.1,54.2L63.0,54.2L64.8,70.0L66.7,54.2L68.5,28.0L70.4,12.3L72.2,33.2L74.1,49.7L75.9,53.5L77.8,50.5L79.6,48.2L81.5,50.5L83.3,53.5L85.2,54.2L87.0,53.5L88.9,54.2L90.7,52.0L92.6,47.5L94.4,46.0L96.3,50.5L98.1,50.5L100.0,51.3L101.9,52.0L103.7,58.0L105.6,58.0L107.4,58.0L109.3,59.5L111.1,60.2L113.0,61.0L114.8,61.0L116.7,61.8L118.5,61.8L120.4,62.5L122.2,61.8L124.1,61.8L125.9,62.5L127.8,63.3L129.6,64.0L131.5,64.7L133.3,65.5L135.2,65.5L137.0,65.5L138.9,66.2L140.7,65.5L142.6,65.5L144.4,66.2L146.3,65.5L148.1,66.2L150.0,66.2L151.9,65.5L153.7,66.2L155.6,67.8L157.4,67.8L159.3,67.8L161.1,67.8L163.0,67.8L164.8,67.8L166.7,67.8L168.5,67.8L170.4,67.8L172.2,67.8L174.1,68.5L175.9,68.5L177.8,68.5L179.6,68.5L181.5,68.5L183.3,68.5L185.2,68.5L187.0,68.5L188.9,68.5L190.7,68.5L192.6,69.3L194.4,69.3L196.3,69.3L198.1,69.3L200.0,69.3L201.9,69.3L203.7,69.3L205.6,70.0L207.4,70.0L209.3,70.0L211.1,70.0L213.0,70.0L214.8,70.0L216.7,70.0L218.5,70.0L220.4,70.0L222.2,70.0L224.1,70.0L225.9,70.0L227.8,70.0L229.6,70.0L231.5,70.0L233.3,70.0L235.2,70.0L237.0,70.0L238.9,70.0L240.7,70.0L242.6,70.0L244.4,70.0L246.3,70.0L248.1,70.0L250.0,70.0L251.9,67.0L253.7,59.5L255.6,68.5L257.4,69.3L259.3,70.0L261.1,70.0L263.0,70.0L264.8,70.0L266.7,70.0L268.5,70.0L270.4,70.0L272.2,70.0L274.1,70.0L275.9,70.0L277.8,70.0L279.6,70.0L281.5,70.0L283.3,70.0L285.2,70.0L287.0,70.0L288.9,70.0L290.7,70.0L292.6,70.0L294.4,70.0L296.3,70.0L298.1,70.0L300.0,70.0L300,72L0,72Z"></path><path class="board__line" d="M0.0,69.3L1.9,67.8L3.7,69.3L5.6,70.0L7.4,65.5L9.3,58.0L11.1,69.3L13.0,70.0L14.8,70.0L16.7,45.3L18.5,7.0L20.4,52.0L22.2,44.5L24.1,18.3L25.9,35.5L27.8,47.5L29.6,35.5L31.5,50.5L33.3,70.0L35.2,70.0L37.0,70.0L38.9,70.0L40.7,70.0L42.6,70.0L44.4,26.5L46.3,4.0L48.1,30.3L50.0,52.0L51.9,40.8L53.7,50.5L55.6,36.3L57.4,24.3L59.3,32.5L61.1,54.2L63.0,54.2L64.8,70.0L66.7,54.2L68.5,28.0L70.4,12.3L72.2,33.2L74.1,49.7L75.9,53.5L77.8,50.5L79.6,48.2L81.5,50.5L83.3,53.5L85.2,54.2L87.0,53.5L88.9,54.2L90.7,52.0L92.6,47.5L94.4,46.0L96.3,50.5L98.1,50.5L100.0,51.3L101.9,52.0L103.7,58.0L105.6,58.0L107.4,58.0L109.3,59.5L111.1,60.2L113.0,61.0L114.8,61.0L116.7,61.8L118.5,61.8L120.4,62.5L122.2,61.8L124.1,61.8L125.9,62.5L127.8,63.3L129.6,64.0L131.5,64.7L133.3,65.5L135.2,65.5L137.0,65.5L138.9,66.2L140.7,65.5L142.6,65.5L144.4,66.2L146.3,65.5L148.1,66.2L150.0,66.2L151.9,65.5L153.7,66.2L155.6,67.8L157.4,67.8L159.3,67.8L161.1,67.8L163.0,67.8L164.8,67.8L166.7,67.8L168.5,67.8L170.4,67.8L172.2,67.8L174.1,68.5L175.9,68.5L177.8,68.5L179.6,68.5L181.5,68.5L183.3,68.5L185.2,68.5L187.0,68.5L188.9,68.5L190.7,68.5L192.6,69.3L194.4,69.3L196.3,69.3L198.1,69.3L200.0,69.3L201.9,69.3L203.7,69.3L205.6,70.0L207.4,70.0L209.3,70.0L211.1,70.0L213.0,70.0L214.8,70.0L216.7,70.0L218.5,70.0L220.4,70.0L222.2,70.0L224.1,70.0L225.9,70.0L227.8,70.0L229.6,70.0L231.5,70.0L233.3,70.0L235.2,70.0L237.0,70.0L238.9,70.0L240.7,70.0L242.6,70.0L244.4,70.0L246.3,70.0L248.1,70.0L250.0,70.0L251.9,67.0L253.7,59.5L255.6,68.5L257.4,69.3L259.3,70.0L261.1,70.0L263.0,70.0L264.8,70.0L266.7,70.0L268.5,70.0L270.4,70.0L272.2,70.0L274.1,70.0L275.9,70.0L277.8,70.0L279.6,70.0L281.5,70.0L283.3,70.0L285.2,70.0L287.0,70.0L288.9,70.0L290.7,70.0L292.6,70.0L294.4,70.0L296.3,70.0L298.1,70.0L300.0,70.0"></path></svg><p class="board__note">iShows and ShowPal TV, 2013 – 2026</p></div>
+    <path class="board__area" d="M0.0,69.3L1.9,67.8L3.7,69.3L5.6,70.0L7.4,65.5L9.3,58.0L11.1,69.3L13.0,70.0L14.8,70.0L16.7,45.3L18.5,7.0L20.4,52.0L22.2,44.5L24.1,18.3L25.9,35.5L27.8,47.5L29.6,35.5L31.5,50.5L33.3,70.0L35.2,70.0L37.0,70.0L38.9,70.0L40.7,70.0L42.6,70.0L44.4,26.5L46.3,4.0L48.1,30.3L50.0,52.0L51.9,40.8L53.7,50.5L55.6,36.3L57.4,24.3L59.3,32.5L61.1,54.2L63.0,54.2L64.8,70.0L66.7,54.2L68.5,28.0L70.4,12.3L72.2,33.2L74.1,49.7L75.9,53.5L77.8,50.5L79.6,48.2L81.5,50.5L83.3,53.5L85.2,54.2L87.0,53.5L88.9,54.2L90.7,52.0L92.6,47.5L94.4,46.0L96.3,50.5L98.1,50.5L100.0,51.3L101.9,52.0L103.7,58.0L105.6,58.0L107.4,58.0L109.3,59.5L111.1,60.2L113.0,61.0L114.8,61.0L116.7,61.8L118.5,61.8L120.4,62.5L122.2,61.8L124.1,61.8L125.9,62.5L127.8,63.3L129.6,64.0L131.5,64.7L133.3,65.5L135.2,65.5L137.0,65.5L138.9,66.2L140.7,65.5L142.6,65.5L144.4,66.2L146.3,65.5L148.1,66.2L150.0,66.2L151.9,65.5L153.7,66.2L155.6,67.8L157.4,67.8L159.3,67.8L161.1,67.8L163.0,67.8L164.8,67.8L166.7,67.8L168.5,67.8L170.4,67.8L172.2,67.8L174.1,68.5L175.9,68.5L177.8,68.5L179.6,68.5L181.5,68.5L183.3,68.5L185.2,68.5L187.0,68.5L188.9,68.5L190.7,68.5L192.6,69.3L194.4,69.3L196.3,69.3L198.1,69.3L200.0,69.3L201.9,69.3L203.7,69.3L205.6,70.0L207.4,70.0L209.3,70.0L211.1,70.0L213.0,70.0L214.8,70.0L216.7,70.0L218.5,70.0L220.4,70.0L222.2,70.0L224.1,70.0L225.9,70.0L227.8,70.0L229.6,70.0L231.5,70.0L233.3,70.0L235.2,70.0L237.0,70.0L238.9,70.0L240.7,70.0L242.6,70.0L244.4,70.0L246.3,70.0L248.1,70.0L250.0,70.0L251.9,67.0L253.7,59.5L255.6,68.5L257.4,69.3L259.3,70.0L261.1,70.0L263.0,70.0L264.8,70.0L266.7,70.0L268.5,70.0L270.4,70.0L272.2,70.0L274.1,70.0L275.9,70.0L277.8,70.0L279.6,70.0L281.5,70.0L283.3,70.0L285.2,70.0L287.0,70.0L288.9,70.0L290.7,70.0L292.6,70.0L294.4,70.0L296.3,70.0L298.1,70.0L300.0,70.0L300,72L0,72Z"></path><path class="board__line" d="M0.0,69.3L1.9,67.8L3.7,69.3L5.6,70.0L7.4,65.5L9.3,58.0L11.1,69.3L13.0,70.0L14.8,70.0L16.7,45.3L18.5,7.0L20.4,52.0L22.2,44.5L24.1,18.3L25.9,35.5L27.8,47.5L29.6,35.5L31.5,50.5L33.3,70.0L35.2,70.0L37.0,70.0L38.9,70.0L40.7,70.0L42.6,70.0L44.4,26.5L46.3,4.0L48.1,30.3L50.0,52.0L51.9,40.8L53.7,50.5L55.6,36.3L57.4,24.3L59.3,32.5L61.1,54.2L63.0,54.2L64.8,70.0L66.7,54.2L68.5,28.0L70.4,12.3L72.2,33.2L74.1,49.7L75.9,53.5L77.8,50.5L79.6,48.2L81.5,50.5L83.3,53.5L85.2,54.2L87.0,53.5L88.9,54.2L90.7,52.0L92.6,47.5L94.4,46.0L96.3,50.5L98.1,50.5L100.0,51.3L101.9,52.0L103.7,58.0L105.6,58.0L107.4,58.0L109.3,59.5L111.1,60.2L113.0,61.0L114.8,61.0L116.7,61.8L118.5,61.8L120.4,62.5L122.2,61.8L124.1,61.8L125.9,62.5L127.8,63.3L129.6,64.0L131.5,64.7L133.3,65.5L135.2,65.5L137.0,65.5L138.9,66.2L140.7,65.5L142.6,65.5L144.4,66.2L146.3,65.5L148.1,66.2L150.0,66.2L151.9,65.5L153.7,66.2L155.6,67.8L157.4,67.8L159.3,67.8L161.1,67.8L163.0,67.8L164.8,67.8L166.7,67.8L168.5,67.8L170.4,67.8L172.2,67.8L174.1,68.5L175.9,68.5L177.8,68.5L179.6,68.5L181.5,68.5L183.3,68.5L185.2,68.5L187.0,68.5L188.9,68.5L190.7,68.5L192.6,69.3L194.4,69.3L196.3,69.3L198.1,69.3L200.0,69.3L201.9,69.3L203.7,69.3L205.6,70.0L207.4,70.0L209.3,70.0L211.1,70.0L213.0,70.0L214.8,70.0L216.7,70.0L218.5,70.0L220.4,70.0L222.2,70.0L224.1,70.0L225.9,70.0L227.8,70.0L229.6,70.0L231.5,70.0L233.3,70.0L235.2,70.0L237.0,70.0L238.9,70.0L240.7,70.0L242.6,70.0L244.4,70.0L246.3,70.0L248.1,70.0L250.0,70.0L251.9,67.0L253.7,59.5L255.6,68.5L257.4,69.3L259.3,70.0L261.1,70.0L263.0,70.0L264.8,70.0L266.7,70.0L268.5,70.0L270.4,70.0L272.2,70.0L274.1,70.0L275.9,70.0L277.8,70.0L279.6,70.0L281.5,70.0L283.3,70.0L285.2,70.0L287.0,70.0L288.9,70.0L290.7,70.0L292.6,70.0L294.4,70.0L296.3,70.0L298.1,70.0L300.0,70.0"></path></svg><p class="board__note">2013 – 2026</p></div>
     <div class="board__card">
   <p class="board__label">In-app sales</p><p class="board__value num">$192K</p>
   <svg class="board__spark" viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -159,23 +154,17 @@
   <p class="board__label">Languages</p><p class="board__value num">16</p>
   <p class="board__note">Translations proposed by the community</p></div>
   </div><figcaption class="visually-hidden">Showpal in numbers: 640K downloads, $192K in in-app sales and 7K monthly active users since 2013, with downloads led by the United States, China, Spain, the United Kingdom and Germany</figcaption></figure>
-<h3 id="press-coverage">Press Coverage</h3>
-<p>AppAdvice called it “the TV tracker you’ve been waiting for”, and MacStories highlighted its gestures and clean interface.</p>
-</section><section class="chapter" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key Takeaways</h2>
-<h3 id="personalization-keeps-users">Personalization Keeps Users</h3>
-<p>Letting people choose how the app looks made a utility feel like their own, and that kept them coming back.</p>
-<h3 id="gestures-for-everyday-tasks">Gestures for Everyday Tasks</h3>
-<p>A few well-chosen gestures made the most repeated tasks faster and more pleasant.</p>
-<h3 id="the-community-shapes-the-product">The Community Shapes the Product</h3>
-<p>The forum and the public betas brought ideas we hadn’t thought of, and turned many users into advocates of the app.</p></section>
+</section>
+<section class="chapter" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key Takeaways</h2>
+<h3 id="personalization">Personalization</h3>
+<p>Control over layout and theme turned a utility into an app users considered their own.</p>
+<h3 id="gestures-for-frequent-tasks">Gestures for Frequent Tasks</h3>
+<p>Gestures paid off on the actions users repeat every day, such as marking an episode as watched.</p>
+<h3 id="the-community-as-product-input">The Community as Product Input</h3>
+<p>The forum and the public betas surfaced ideas we had not considered and turned early users into advocates.</p>
+</section>
       </div>
 
-      <section class="case-plane case-plane--metrics" aria-label="Results in numbers">
-          <p class="eyebrow">Results</p>
-          <dl class="case-metrics">
-            <div data-reveal><dt class="num">640K</dt><dd>Downloads</dd></div><div data-reveal><dt class="num">7K</dt><dd>Monthly active users</dd></div><div data-reveal><dt class="num">16</dt><dd>Languages</dd></div>
-          </dl>
-        </section>
     </article>
 
     <nav class="case-plane case-plane--next case-next" aria-label="Next case study">
@@ -183,7 +172,7 @@
         <div class="case-next__text">
           <p class="eyebrow">Next case study</p>
           <span class="case-next__title" data-split>QVC+</span>
-          <p class="type-role">Responsive streaming website</p>
+          <p class="type-role">Live shopping streaming channel</p>
         </div>
         <div class="case-next__media is-cutout is-bleed-right">
           
@@ -195,6 +184,7 @@
   </main>
 
     <script src="../app.js" defer></script>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
     <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   </body>
 </html>

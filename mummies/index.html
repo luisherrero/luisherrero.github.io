@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mummies · Motion UI for a feature film · Luis Herrero</title>
+    <meta name="description" content="Interfaces and motion graphics for Mummies, Core Animation’s first feature film.">
+    <link rel="canonical" href="https://luisherrero.es/mummies/">
+    <meta name="author" content="Luis Herrero">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#3e464a">
+    <script>
+      // Theme (light / dark) before first paint. Saved by the switch on the home.
+      // Opened from disk (file://) some browsers keep storage per file, so there the theme
+      // also travels in the link (?theme=light) from page to page.
+      (function () {
+        var d = document.documentElement, t = null, file = location.protocol === 'file:';
+        if (file) t = new URLSearchParams(location.search).get('theme');
+        if (!t) try { t = localStorage.getItem('lh:theme'); } catch (e) {}
+        if (!t) try { t = sessionStorage.getItem('lh:theme'); } catch (e) {}
+        if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f8f7f5'; }
+        // On the server the address never shows index.html (links are folders: "/", "/plex/").
+        if (!file && /\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+        // From disk a folder link would open a file listing, so links to folders get index.html.
+        if (file) document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('a[href]').forEach(function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            if (u.protocol === 'file:' && /\/$/.test(u.pathname)) { u.pathname += 'index.html'; a.href = u.href; }
+          });
+        });
+        if (file) document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+          var u = new URL(a.href, location.href); if (u.protocol !== 'file:') return;
+          if (d.getAttribute('data-theme') === 'light') u.searchParams.set('theme', 'light'); else u.searchParams.delete('theme');
+          a.href = u.href;
+        }, true);
+      })();
+    </script>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="sitemap" href="../sitemap.xml">
+    <link rel="preload" href="../fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Luis Herrero">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Mummies · Motion UI for a feature film · Luis Herrero">
+    <meta property="og:description" content="Interfaces and motion graphics for Mummies, Core Animation’s first feature film.">
+    <meta property="og:url" content="https://luisherrero.es/mummies/">
+    <meta property="og:image" content="https://luisherrero.es/mummies/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mummies · Motion UI for a feature film · Luis Herrero">
+    <meta name="twitter:description" content="Interfaces and motion graphics for Mummies, Core Animation’s first feature film.">
+    <meta name="twitter:image" content="https://luisherrero.es/mummies/images/og.jpg">
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Theme (light / dark) is applied by the script next to meta theme-color, above.
+        try { if (sessionStorage.getItem('lh:t')) d.classList.add('is-entering'); if (sessionStorage.getItem('lh:fly') || sessionStorage.getItem('lh:t') === 'work') d.classList.add('is-entering-cut'); } catch (e) {}
+        // Home loader: logo in the centre until scripts, fonts and images are in (not after an in-site transition)
+        if (d.hasAttribute('data-loader') && !d.classList.contains('is-entering')) {
+          d.classList.add('is-loading');
+          setTimeout(function () { d.classList.remove('is-loading'); }, 8000);
+        }
+        // Safety net: never leave the curtain closed if scripts fail.
+        setTimeout(function () { d.classList.remove('is-entering'); }, 2500);
+      })();
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
+    <link rel="stylesheet" href="../styles.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Mummies: Motion UI for a feature film","description":"Interfaces and motion graphics for Mummies, Core Animation’s first feature film.","url":"https://luisherrero.es/mummies/","image":"https://luisherrero.es/mummies/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    
+  <header class="case-header">
+    <a href="../" aria-label="Luis Herrero — home"><!-- LH logo (LH-logo.svg), split into its four strokes so the entrance can draw them one by one -->
+<svg class="monogram case-mark" viewBox="1 0 78 117" aria-hidden="true">
+  <rect class="m-l1" x="1" y="0" width="14.625" height="117"></rect>
+  <rect class="m-l2" x="1" y="102.375" width="48.75" height="14.625"></rect>
+  <rect class="m-h1" x="35.125" y="51.1875" width="43.875" height="14.625"></rect>
+  <rect class="m-h2" x="64.375" y="0" width="14.625" height="117"></rect>
+</svg></a>
+    <a class="case-close" href="../#work"><span class="close-label">Close</span> <span class="close-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"></path></svg></span></a>
+  </header>
+
+  <main id="main" class="case" data-case style="--tone:#1d1f26">
+    <article class="case-article" aria-labelledby="case-title">
+      <header class="case-plane case-hero case-hero--cutout is-bleed-right">
+        <figure class="case-hero__media" data-morph-box>
+          <div class="case-hero__parallax" data-parallax>
+            <img src="images/mummies-device-2080.webp" srcset="images/mummies-device-800.webp 800w, images/mummies-device-1280.webp 1280w, images/mummies-device-2080.webp 2080w" alt="The villain flies the drone from the tablet whose interface I designed" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="2080" height="1720">
+          </div>
+        </figure>
+        <div class="case-hero__content" data-hero-content>
+          <p class="case-hero__kicker eyebrow" data-reveal><span>Case study</span><span aria-hidden="true">—</span><span>Motion UI for a feature film</span></p>
+          <h1 id="case-title" class="case-title" data-split>Mummies</h1>
+          <p class="case-summary" data-reveal>Interfaces and motion graphics for Mummies, Core Animation’s first feature film.</p>
+          <dl class="case-meta" data-reveal>
+            <div><dt>Role</dt><dd>UI &amp; Motion Designer</dd></div>
+            <div><dt>Platform</dt><dd>Feature film</dd></div>
+            <div><dt>Timeframe</dt><dd>2 months</dd></div>
+          </dl>
+          <a class="case-visit t-label link-line" href="https://coreanimation.es/" rel="noopener" target="_blank" data-reveal>Visit project<span aria-hidden="true"> ↗</span></a>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <p>Mummies is Core Animation’s first feature film. Some of its scenes needed working screens, including a tablet to operate a drone, a news broadcast and a music streaming website.</p>
+<p>I designed their interfaces and motion, and the film’s end credits.</p>
+<figure class="case-figure is-wide"><video src="media/ui-sequence.mp4" poster="media/ui-sequence-poster.webp" data-autoplay muted loop playsinline preload="none" width="1920" height="820"></video><figcaption class="visually-hidden">The villain operates the drone from his tablet</figcaption></figure>
+<section class="chapter" aria-labelledby="the-drone-tablet"><h2 id="the-drone-tablet">The Drone Tablet</h2>
+<p>In several scenes the villain operates a drone from a tablet. I designed the tablet’s interface and its interactions, including navigation, actions and alerts.</p>
+<p>We started by agreeing on the look and feel and mapping the features and screens each scene required. Shot length mattered as much as content, because it defined the art direction and the animation style.</p>
+<figure class="case-figure is-wide"><video src="media/previs.mp4" poster="media/previs-poster.webp" data-autoplay muted loop playsinline preload="none" width="1280" height="720"></video><figcaption class="visually-hidden">Previs of the tablet interface in the hands of the villain</figcaption></figure>
+</section>
+<section class="chapter" aria-labelledby="concepts-and-renders"><h2 id="concepts-and-renders">Concepts and Renders</h2>
+<p>I started with low-fidelity concepts and motion references that could absorb script and edit changes. We iterated quickly until each shot had the tone and the narrative it needed.</p>
+<p>Once the motion and the visual language were approved, I produced the final renders for each shot.</p>
+<figure class="case-figure is-wide"><img alt="Tablet interface concepts: icons, action cards, the drone view and the alert and confirmation states" loading="lazy" decoding="async" width="2400" height="1430" src="images/concepts-2400.webp" srcset="images/concepts-800.webp 800w, images/concepts-1200.webp 1200w, images/concepts-2400.webp 2400w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+<section class="chapter" aria-labelledby="the-montage"><h2 id="the-montage">The Montage</h2>
+<p>A montage shows a song going viral in a very short time. With the design team I created the news anchor’s lower-third graphics, the streaming website with the video playing and an animated chart where the song climbs to number one.</p>
+<figure class="case-figure is-wide"><img alt="News report in the montage, with the streaming website and the top chart" loading="lazy" decoding="async" width="2400" height="1026" src="images/montage-2400.webp" srcset="images/montage-800.webp 800w, images/montage-1200.webp 1200w, images/montage-1600.webp 1600w, images/montage-2400.webp 2400w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+<section class="chapter" aria-labelledby="the-end-credits"><h2 id="the-end-credits">The End Credits</h2>
+<p>The end credits are a tricky deliverable. All the information goes in once the film is nearly finished, and it keeps changing through post-production, from names and sections to their order and layout.</p>
+<p>To speed up changes, I built the credits in Figma, with text styles for each content type, auto layout for every block and components to automate parts of the work. Each change was quick to apply and helped the production save a significant cost.</p>
+<figure class="case-figure is-wide"><img alt="Detail of the end credits roll" loading="lazy" decoding="async" width="2400" height="1340" src="images/credits-2400.webp" srcset="images/credits-800.webp 800w, images/credits-1200.webp 1200w, images/credits-1600.webp 1600w, images/credits-2400.webp 2400w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+      </div>
+
+      <section class="case-plane case-plane--metrics" aria-label="Results in numbers">
+          <p class="eyebrow">Results</p>
+          <dl class="case-metrics">
+            <div data-reveal><dt class="num">2</dt><dd>Months</dd></div><div data-reveal><dt class="num">15+</dt><dd>Shots</dd></div><div data-reveal><dt class="num">2</dt><dd>Languages in the credits</dd></div>
+          </dl>
+        </section>
+    </article>
+
+    <nav class="case-plane case-plane--next case-next" aria-label="Next case study">
+      <a class="case-next__link" href="../futurenature/">
+        <div class="case-next__text">
+          <p class="eyebrow">Next case study</p>
+          <span class="case-next__title" data-split>Future Nature</span>
+          <p class="type-role">Art exhibition motion graphics</p>
+        </div>
+        <div class="case-next__media is-cutout is-bleed-right is-corner">
+          <img src="../futurenature/images/futurenature-device-2080.webp" srcset="../futurenature/images/futurenature-device-800.webp 800w, ../futurenature/images/futurenature-device-1280.webp 1280w, ../futurenature/images/futurenature-device-2080.webp 2080w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="2080" height="1720">
+        </div>
+      </a>
+    </nav>
+  </main>
+
+    <script src="../app.js" defer></script>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </body>
+</html>

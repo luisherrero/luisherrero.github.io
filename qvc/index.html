@@ -1,13 +1,10 @@
 <!DOCTYPE html>
-
-
-
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>QVC+ · Responsive streaming website · Luis Herrero</title>
-    <meta name="description" content="A responsive streaming website for QVC+, where live shows and shopping come together.">
+    <title>QVC+ · Live shopping streaming channel · Luis Herrero</title>
+    <meta name="description" content="A streaming website for QVC+ that combines live shows and shopping.">
     <link rel="canonical" href="https://luisherrero.es/qvc/">
     <meta name="author" content="Luis Herrero">
     <meta name="color-scheme" content="dark light">
@@ -41,27 +38,27 @@
     </script>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="sitemap" href="../sitemap-index.xml">
+    <link rel="sitemap" href="../sitemap.xml">
     <link rel="preload" href="../fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Luis Herrero">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="QVC+ · Responsive streaming website · Luis Herrero">
-    <meta property="og:description" content="A responsive streaming website for QVC+, where live shows and shopping come together.">
+    <meta property="og:title" content="QVC+ · Live shopping streaming channel · Luis Herrero">
+    <meta property="og:description" content="A streaming website for QVC+ that combines live shows and shopping.">
     <meta property="og:url" content="https://luisherrero.es/qvc/">
     <meta property="og:image" content="https://luisherrero.es/qvc/images/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="QVC+ · Responsive streaming website · Luis Herrero">
-    <meta name="twitter:description" content="A responsive streaming website for QVC+, where live shows and shopping come together.">
+    <meta name="twitter:title" content="QVC+ · Live shopping streaming channel · Luis Herrero">
+    <meta name="twitter:description" content="A streaming website for QVC+ that combines live shows and shopping.">
     <meta name="twitter:image" content="https://luisherrero.es/qvc/images/og.jpg">
     <script>
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
         // Theme (light / dark) is applied by the script next to meta theme-color, above.
-        try { if (sessionStorage.getItem('lh:t')) d.classList.add('is-entering'); if (sessionStorage.getItem('lh:fly')) d.classList.add('is-entering-cut'); } catch (e) {}
+        try { if (sessionStorage.getItem('lh:t')) d.classList.add('is-entering'); if (sessionStorage.getItem('lh:fly') || sessionStorage.getItem('lh:t') === 'work') d.classList.add('is-entering-cut'); } catch (e) {}
         // Home loader: logo in the centre until scripts, fonts and images are in (not after an in-site transition)
         if (d.hasAttribute('data-loader') && !d.classList.contains('is-entering')) {
           d.classList.add('is-loading');
@@ -71,10 +68,10 @@
         setTimeout(function () { d.classList.remove('is-entering'); }, 2500);
       })();
     </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
     <link rel="stylesheet" href="../styles.css">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"QVC+: Responsive streaming website","description":"A responsive streaming website for QVC+, where live shows and shopping come together.","url":"https://luisherrero.es/qvc/","image":"https://luisherrero.es/qvc/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"QVC+: Live shopping streaming channel","description":"A streaming website for QVC+ that combines live shows and shopping.","url":"https://luisherrero.es/qvc/","image":"https://luisherrero.es/qvc/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -95,14 +92,15 @@
       <header class="case-plane case-hero case-hero--cutout is-bleed-right">
         <figure class="case-hero__media" data-morph-box>
           <div class="case-hero__parallax" data-parallax>
+            
 
-<img src="images/qvc-device-2080.webp" srcset="images/qvc-device-800.webp 800w, images/qvc-device-1280.webp 1280w, images/qvc-device-2080.webp 2080w" alt="QVC+ streaming website (placeholder image)" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="2080" height="1720">
+<img src="images/qvc-device-2080.webp" srcset="images/qvc-device-800.webp 800w, images/qvc-device-1280.webp 1280w, images/qvc-device-2080.webp 2080w" alt="QVC+ streaming website" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="2080" height="1720">
           </div>
         </figure>
         <div class="case-hero__content" data-hero-content>
-          <p class="case-hero__kicker eyebrow" data-reveal><span>Case study</span><span aria-hidden="true">—</span><span>Responsive streaming website</span></p>
+          <p class="case-hero__kicker eyebrow" data-reveal><span>Case study</span><span aria-hidden="true">—</span><span>Live shopping streaming channel</span></p>
           <h1 id="case-title" class="case-title" data-split>QVC+</h1>
-          <p class="case-summary" data-reveal>A responsive streaming website for QVC+, where live shows and shopping come together.</p>
+          <p class="case-summary" data-reveal>A streaming website for QVC+ that combines live shows and shopping.</p>
           <dl class="case-meta" data-reveal>
             <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
             <div><dt>Platform</dt><dd>Web</dd></div>
@@ -113,19 +111,19 @@
       </header>
 
       <div class="case-body">
-        <p>QVC is one of the largest video retailers in the world, part of a group with more than $10 billion in yearly revenue that reaches over 200 million households. With its rebrand, QVC asked three companies to build a streaming proposal in three months, to choose the one that could bring in the most revenue. Ours won, and I led its design.</p>
-<p>In 10 weeks we designed and launched a responsive streaming website where live shows and shopping come together. Four years later it’s still online, and the streaming business it belongs to keeps growing.</p>
-<figure class="case-figure is-wide case-proto" data-proto="https://embed.figma.com/proto/IiD8sH5DGpHPNKP4JGWOcr/Website?node-id=3533-2427&#x26;page-id=3533%3A2426&#x26;starting-point-node-id=3533%3A2427&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share" style="--proto-w:1440;--proto-h:896;--proto-zoom:1.177"><img alt="QVC+ live shopping website" loading="lazy" decoding="async" width="3155" height="1963" src="images/prototype-3155.webp"><a class="case-proto__play" href="https://www.figma.com/proto/IiD8sH5DGpHPNKP4JGWOcr/Website?node-id=3533-2427&#x26;page-id=3533%3A2426&#x26;starting-point-node-id=3533%3A2427&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share" target="_blank" rel="noopener"><span class="case-proto__icon" aria-hidden="true"></span>Play prototype</a></figure>
+        <p>QVC is one of the largest video retailers in the world, part of a $12B retail group that reaches more than 200 million households. During its rebrand, QVC evaluated 3 proposals to grow its sales. Ours was selected, and I led its design.</p>
+<p>We designed and launched it in 10 weeks.</p>
+<figure class="case-figure is-wide case-proto" data-proto="https://embed.figma.com/proto/IiD8sH5DGpHPNKP4JGWOcr/Website?node-id=3533-2427&#x26;page-id=3533%3A2426&#x26;starting-point-node-id=3533%3A2427&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share" style="--proto-w:1440;--proto-h:896;--proto-zoom:1.177"><img alt="QVC+ live shopping website" loading="lazy" decoding="async" width="3155" height="1963" src="images/prototype-3155.webp" srcset="images/prototype-800.webp 800w, images/prototype-1200.webp 1200w, images/prototype-1600.webp 1600w, images/prototype-2400.webp 2400w, images/prototype-3155.webp 3155w" sizes="(min-width: 900px) 92vw, 100vw"><a class="case-proto__play" href="https://www.figma.com/proto/IiD8sH5DGpHPNKP4JGWOcr/Website?node-id=3533-2427&#x26;page-id=3533%3A2426&#x26;starting-point-node-id=3533%3A2427&#x26;scaling=scale-down&#x26;content-scaling=fixed&#x26;hide-ui=1&#x26;footer=false&#x26;hotspot-hints=0&#x26;embed-host=share" target="_blank" rel="noopener"><span class="case-proto__icon" aria-hidden="true"></span>Play prototype</a></figure>
 <section class="chapter" aria-labelledby="the-challenge"><h2 id="the-challenge">The Challenge</h2>
-<p>The goal was to design and launch a standalone streaming website, alongside QVC’s mobile and TV apps. We also had to apply the new QVC+ brand guidelines across the whole product.</p>
-<p>For users, live video and shopping had to be part of the same journey: watching a live show and browsing its products without leaving it.</p>
-<p>And all of it as a working MVP in 10 weeks.</p>
-<figure class="case-figure"><img alt="QVC+ home page, full length" loading="lazy" decoding="async" width="2880" height="3824" src="images/02-2880.webp"></figure>
-</section><section class="chapter" aria-labelledby="discovery"><h2 id="discovery">Discovery</h2>
-<p>We started with remote workshops with QVC’s brand, marketing and technical leads to agree on business goals, technical constraints and success metrics. With that, we set a first, realistic scope.</p>
-<p>We also reviewed other “shop-and-stream” platforms to see how they combined video, product information and live interaction.</p>
-</section><section class="chapter" aria-labelledby="defining-the-mvp"><h2 id="defining-the-mvp">Defining the MVP</h2>
-<p>With the project manager, we defined what the MVP had to include:</p>
+<p>QVC+ needed a standalone streaming website, alongside QVC’s mobile and TV apps, built on the new QVC+ brand.</p>
+<p>The core product decision was to keep the live show and its products on the same screen. Viewers browse and buy the products on air without leaving the stream.</p>
+<figure class="case-figure"><img alt="QVC+ home page, full length" loading="lazy" decoding="async" width="2880" height="3824" src="images/02-2880.webp" srcset="images/02-800.webp 800w, images/02-1200.webp 1200w, images/02-1600.webp 1600w, images/02-2400.webp 2400w, images/02-2880.webp 2880w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+<section class="chapter" aria-labelledby="discovery"><h2 id="discovery">Discovery</h2>
+<p>We ran remote workshops with QVC’s brand, marketing and technical leads to align on business goals, technical constraints and success metrics. We also benchmarked other live shopping platforms on how they combined video, product information and live interaction.</p>
+</section>
+<section class="chapter" aria-labelledby="mvp-scope"><h2 id="mvp-scope">MVP Scope</h2>
+<p>With the project manager we defined the MVP:</p>
 <ul>
 <li>Home page with basic navigation</li>
 <li>Video player</li>
@@ -133,50 +131,50 @@
 <li>Search for shows and products</li>
 <li>Responsive design for every device</li>
 </ul>
-</section><section class="chapter" aria-labelledby="design-system-and-screens"><h2 id="design-system-and-screens">Design System and Screens</h2>
-<p>We built a design system on top of the new QVC+ brand guidelines, so the product launched with the new brand from day one.</p>
-<p>We designed every screen in three sizes (mobile, tablet and desktop): the home page, the live player, the product details and shared components such as navigation. We also defined motion guidelines for transitions and animations.</p>
-<figure class="case-figure is-wide"><img alt="QVC+ live player and product sections on desktop and mobile" loading="lazy" decoding="async" width="2415" height="1348" src="images/03-2415.webp"></figure>
-</section><section class="chapter" aria-labelledby="handoff-and-testing"><h2 id="handoff-and-testing">Handoff and Testing</h2>
-<p>We met twice a week with the front-end and back-end teams together. Every component was documented, with breakpoints, layouts, states and interactions, so those meetings could focus on the harder cases.</p>
-<p>We ran functional and usability tests across browsers, and test sessions with a beta group of QVC customers to improve the product before launch.</p>
-</section><section class="chapter" aria-labelledby="results"><h2 id="results">Results</h2>
-<p>The website launched in June 2022, available to around 120 million connected homes in the US.</p>
-<p>Since then, the QVC+ and HSN+ streaming business has kept growing: revenue rose more than 50% in 2023, and monthly active users 80% in 2024.</p>
-<p>Four years later, the site is still live and keeps evolving.</p>
-</section><section class="chapter" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key Takeaways</h2>
-<h3 id="the-brand-from-day-one">The Brand from Day One</h3>
-<p>Building the design system on the new brand guidelines from the start saved time later and kept the product consistent in every size.</p>
-<h3 id="documentation-speeds-up-development">Documentation Speeds Up Development</h3>
-<p>With every component documented, our meetings with engineering could focus on the difficult cases.</p>
-<h3 id="video-and-shopping-together">Video and Shopping Together</h3>
-<p>Keeping the live show and its products on the same screen was the core of the experience, and it still is.</p></section>
+</section>
+<section class="chapter" aria-labelledby="design-system-and-delivery"><h2 id="design-system-and-delivery">Design System and Delivery</h2>
+<p>We built a design system on the new QVC+ brand guidelines, and the product launched with the new brand from day one. Every screen was designed for mobile, tablet and desktop, from the home page and the live player to product details and shared components such as navigation. We also defined motion guidelines for transitions.</p>
+<p>We held design reviews with front-end and back-end twice a week. Every component was documented with its breakpoints, layouts, states and interactions, and the reviews focused on edge cases. Before launch we ran cross-browser functional and usability testing, and sessions with beta customers.</p>
+<figure class="case-figure is-wide"><img alt="QVC+ live player and product sections on desktop and mobile" loading="lazy" decoding="async" width="2415" height="1348" src="images/03-2415.webp" srcset="images/03-800.webp 800w, images/03-1200.webp 1200w, images/03-1600.webp 1600w, images/03-2415.webp 2415w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+<section class="chapter" aria-labelledby="results"><h2 id="results">Results</h2>
+<p>The website launched in June 2022, and more than 4 years later it remains largely unchanged.</p>
+<p>Since then the QVC+ and HSN+ streaming business has kept growing. Revenue rose more than 50% in 2023 and monthly active users grew 80% in 2024.</p>
+</section>
+<section class="chapter" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key Takeaways</h2>
+<h3 id="brand-system-first">Brand System First</h3>
+<p>Building the design system on the new brand guidelines from the start saved rework and kept the product consistent at every breakpoint.</p>
+<h3 id="a-closed-scope">A Closed Scope</h3>
+<p>Agreeing on a short MVP in the first weeks protected the launch date.</p>
+<h3 id="joint-reviews-with-engineering">Joint Reviews With Engineering</h3>
+<p>Twice-weekly reviews with front-end and back-end, backed by complete documentation, made the schedule workable.</p>
+</section>
       </div>
 
       <section class="case-plane case-plane--metrics" aria-label="Results in numbers">
           <p class="eyebrow">Results</p>
           <dl class="case-metrics">
-            <div data-reveal><dt class="num">10</dt><dd>Weeks from kickoff to launch</dd></div><div data-reveal><dt class="num">+50%</dt><dd>Streaming revenue growth in 2023</dd></div><div data-reveal><dt class="num">+80%</dt><dd>Monthly active users growth in 2024</dd></div>
+            <div data-reveal><dt class="num">10</dt><dd>Weeks to launch</dd></div><div data-reveal><dt class="num">+50%</dt><dd>Streaming revenue, 2023</dd></div><div data-reveal><dt class="num">+80%</dt><dd>Streaming users, 2024</dd></div>
           </dl>
         </section>
     </article>
 
     <nav class="case-plane case-plane--next case-next" aria-label="Next case study">
-      <a class="case-next__link" href="../milanuncios/">
+      <a class="case-next__link" href="../mummies/">
         <div class="case-next__text">
           <p class="eyebrow">Next case study</p>
-          <span class="case-next__title" data-split>Milanuncios Pro</span>
-          <p class="type-role">Self-service purchase flow</p>
+          <span class="case-next__title" data-split>Mummies</span>
+          <p class="type-role">Motion UI for a feature film</p>
         </div>
         <div class="case-next__media is-cutout is-bleed-right">
-
-<img src="../milanuncios/images/milanuncios-pro-device-2080.webp" srcset="../milanuncios/images/milanuncios-pro-device-640.webp 640w, ../milanuncios/images/milanuncios-pro-device-1040.webp 1040w, ../milanuncios/images/milanuncios-pro-device-1600.webp 1600w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="2080" height="1720">
+          <img src="../mummies/images/mummies-device-2080.webp" srcset="../mummies/images/mummies-device-800.webp 800w, ../mummies/images/mummies-device-1280.webp 1280w, ../mummies/images/mummies-device-2080.webp 2080w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="2080" height="1720">
         </div>
       </a>
     </nav>
   </main>
 
     <script src="../app.js" defer></script>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
     <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   </body>
 </html>

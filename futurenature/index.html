@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Future Nature · Art exhibition motion graphics · Luis Herrero</title>
+    <meta name="description" content="Motion graphics for Future Nature, Bernardo Rivavelarde’s art exhibition about the future of our planet.">
+    <link rel="canonical" href="https://luisherrero.es/futurenature/">
+    <meta name="author" content="Luis Herrero">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#3e464a">
+    <script>
+      // Theme (light / dark) before first paint. Saved by the switch on the home.
+      // Opened from disk (file://) some browsers keep storage per file, so there the theme
+      // also travels in the link (?theme=light) from page to page.
+      (function () {
+        var d = document.documentElement, t = null, file = location.protocol === 'file:';
+        if (file) t = new URLSearchParams(location.search).get('theme');
+        if (!t) try { t = localStorage.getItem('lh:theme'); } catch (e) {}
+        if (!t) try { t = sessionStorage.getItem('lh:theme'); } catch (e) {}
+        if (t === 'light') { d.setAttribute('data-theme', 'light'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#f8f7f5'; }
+        // On the server the address never shows index.html (links are folders: "/", "/plex/").
+        if (!file && /\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+        // From disk a folder link would open a file listing, so links to folders get index.html.
+        if (file) document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('a[href]').forEach(function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            if (u.protocol === 'file:' && /\/$/.test(u.pathname)) { u.pathname += 'index.html'; a.href = u.href; }
+          });
+        });
+        if (file) document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+          var u = new URL(a.href, location.href); if (u.protocol !== 'file:') return;
+          if (d.getAttribute('data-theme') === 'light') u.searchParams.set('theme', 'light'); else u.searchParams.delete('theme');
+          a.href = u.href;
+        }, true);
+      })();
+    </script>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="sitemap" href="../sitemap.xml">
+    <link rel="preload" href="../fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Luis Herrero">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Future Nature · Art exhibition motion graphics · Luis Herrero">
+    <meta property="og:description" content="Motion graphics for Future Nature, Bernardo Rivavelarde’s art exhibition about the future of our planet.">
+    <meta property="og:url" content="https://luisherrero.es/futurenature/">
+    <meta property="og:image" content="https://luisherrero.es/futurenature/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Future Nature · Art exhibition motion graphics · Luis Herrero">
+    <meta name="twitter:description" content="Motion graphics for Future Nature, Bernardo Rivavelarde’s art exhibition about the future of our planet.">
+    <meta name="twitter:image" content="https://luisherrero.es/futurenature/images/og.jpg">
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Theme (light / dark) is applied by the script next to meta theme-color, above.
+        try { if (sessionStorage.getItem('lh:t')) d.classList.add('is-entering'); if (sessionStorage.getItem('lh:fly') || sessionStorage.getItem('lh:t') === 'work') d.classList.add('is-entering-cut'); } catch (e) {}
+        // Home loader: logo in the centre until scripts, fonts and images are in (not after an in-site transition)
+        if (d.hasAttribute('data-loader') && !d.classList.contains('is-entering')) {
+          d.classList.add('is-loading');
+          setTimeout(function () { d.classList.remove('is-loading'); }, 8000);
+        }
+        // Safety net: never leave the curtain closed if scripts fail.
+        setTimeout(function () { d.classList.remove('is-entering'); }, 2500);
+      })();
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Herrero","jobTitle":"Senior Product Designer","url":"https://luisherrero.es","sameAs":["https://www.linkedin.com/in/luishj/"]}</script>
+    <link rel="stylesheet" href="../styles.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Future Nature: art exhibition motion graphics","description":"Motion graphics for Future Nature, Bernardo Rivavelarde’s art exhibition about the future of our planet.","url":"https://luisherrero.es/futurenature/","image":"https://luisherrero.es/futurenature/images/og.jpg","author":{"@type":"Person","name":"Luis Herrero","url":"https://luisherrero.es/"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    
+  <header class="case-header">
+    <a href="../" aria-label="Luis Herrero — home"><!-- LH logo (LH-logo.svg), split into its four strokes so the entrance can draw them one by one -->
+<svg class="monogram case-mark" viewBox="1 0 78 117" aria-hidden="true">
+  <rect class="m-l1" x="1" y="0" width="14.625" height="117"></rect>
+  <rect class="m-l2" x="1" y="102.375" width="48.75" height="14.625"></rect>
+  <rect class="m-h1" x="35.125" y="51.1875" width="43.875" height="14.625"></rect>
+  <rect class="m-h2" x="64.375" y="0" width="14.625" height="117"></rect>
+</svg></a>
+    <a class="case-close" href="../#work"><span class="close-label">Close</span> <span class="close-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"></path></svg></span></a>
+  </header>
+
+  <main id="main" class="case" data-case style="--tone:#1d2326">
+    <article class="case-article" aria-labelledby="case-title">
+      <header class="case-plane case-hero case-hero--cutout is-bleed-right is-corner">
+        <figure class="case-hero__media" data-morph-box>
+          <div class="case-hero__parallax" data-parallax>
+            <img src="images/futurenature-device-2080.webp" srcset="images/futurenature-device-800.webp 800w, images/futurenature-device-1280.webp 1280w, images/futurenature-device-2080.webp 2080w" alt="A frame from the Future Nature motion piece" sizes="60vw" loading="eager" decoding="sync" fetchpriority="high" data-cover="true" width="2080" height="1720">
+          </div>
+        </figure>
+        <div class="case-hero__content" data-hero-content>
+          <p class="case-hero__kicker eyebrow" data-reveal><span>Case study</span><span aria-hidden="true">—</span><span>Art exhibition motion graphics</span></p>
+          <h1 id="case-title" class="case-title" data-split>Future Nature</h1>
+          <p class="case-summary" data-reveal>Motion graphics for Future Nature, Bernardo Rivavelarde’s art exhibition about the future of our planet.</p>
+          <dl class="case-meta" data-reveal>
+            <div><dt>Role</dt><dd>Motion Designer</dd></div>
+            <div><dt>Platform</dt><dd>Art exhibition</dd></div>
+            <div><dt>Year</dt><dd>2012</dd></div>
+          </dl>
+          <a class="case-visit t-label link-line" href="https://rivavelarde.com/" rel="noopener" target="_blank" data-reveal>Visit project<span aria-hidden="true"> ↗</span></a>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <p>Future Nature is Bernardo Rivavelarde’s third art exhibition, a mix of images, soundscapes and motion graphics that imagines a nature shaped by new technologies. The sea, the clouds, the trees and the earth, seen in a different way.</p>
+<p>I turned his images into the motion piece at the center of the exhibition.</p>
+<figure class="case-figure is-wide"><video src="media/futurenature.mp4" poster="media/futurenature-poster.webp" controls playsinline preload="none" width="1280" height="720"></video><figcaption class="visually-hidden">Future Nature, the motion piece</figcaption></figure>
+<section class="chapter" aria-labelledby="working-with-bernardo"><h2 id="working-with-bernardo">Working with Bernardo</h2>
+<p>Bernardo and I have worked together for years. He first asked me for help with web development, and after a few projects we started collaborating regularly for different clients.</p>
+<p>Bernardo is a renowned designer who has created posters and signage for major organizations such as the Compañía Nacional de Danza. When a project needs motion or interaction, he brings me in. After Homodigitalis, his second exhibition, he asked me to create the motion graphics for the third one, Future Nature.</p>
+</section>
+<section class="chapter" aria-labelledby="animating-the-stills"><h2 id="animating-the-stills">Animating the Stills</h2>
+<p>Bernardo created a set of images that would become the scenes of the piece, with ideas for animating most of them. My role was to turn those layered stills into motion scenes that followed a narrative.</p>
+<p>The scenes needed more depth and texture than the stills provided. We added layers built only for the animation, such as particle systems and render effects.</p>
+<p>Technique was open as long as it served the narrative. We used frame-by-frame and expression-driven animation, organic transitions, freeze frames, path animation and camera tracking.</p>
+<figure class="case-figure is-wide"><img alt="A scene from Future Nature" loading="lazy" decoding="async" width="2400" height="1349" src="images/scene-2400.webp" srcset="images/scene-800.webp 800w, images/scene-1200.webp 1200w, images/scene-2400.webp 2400w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+<section class="chapter" aria-labelledby="sound-after-picture"><h2 id="sound-after-picture">Sound After Picture</h2>
+<p>Electronic music duo The Lab reversed the usual workflow and composed the ambient score and sound effects after picture lock. The sound design was precise enough that we only had to adjust a few frames to sync picture and sound.</p>
+</section>
+<section class="chapter" aria-labelledby="the-exhibition"><h2 id="the-exhibition">The Exhibition</h2>
+<p>Future Nature opened in March 2012 at the Museo Príncipe Felipe, in Valencia’s Ciudad de las Artes y las Ciencias. It was scheduled to close in January 2013 and, with more than 1.5 million visitors, was extended to April 2013.</p>
+<p>The piece was a finalist at the Japan Media Arts Festival in Tokyo, was selected among the best of the year at Prix Ars Electronica and was screened at the Yota Space Festival in Saint Petersburg.</p>
+<figure class="case-figure is-wide case-stack"><img alt="Future Nature panels on the ground floor of the Museo Príncipe Felipe, Valencia" loading="lazy" decoding="async" width="2400" height="1143" src="images/exhibition-1-2400.webp" srcset="images/exhibition-1-800.webp 800w, images/exhibition-1-1200.webp 1200w, images/exhibition-1-2400.webp 2400w" sizes="(min-width: 900px) 92vw, 100vw"><img alt="Future Nature seen from the upper floor of the museum, by the Foucault pendulum" loading="lazy" decoding="async" width="2400" height="1143" src="images/exhibition-2-2400.webp" srcset="images/exhibition-2-800.webp 800w, images/exhibition-2-1200.webp 1200w, images/exhibition-2-2400.webp 2400w" sizes="(min-width: 900px) 92vw, 100vw"><img alt="The video wall at the Archways hall playing the motion piece" loading="lazy" decoding="async" width="2400" height="1143" src="images/exhibition-3-2400.webp" srcset="images/exhibition-3-800.webp 800w, images/exhibition-3-1200.webp 1200w, images/exhibition-3-2400.webp 2400w" sizes="(min-width: 900px) 92vw, 100vw"></figure>
+</section>
+      </div>
+
+      <section class="case-plane case-plane--metrics" aria-label="Results in numbers">
+          <p class="eyebrow">Results</p>
+          <dl class="case-metrics">
+            <div data-reveal><dt class="num">1.5M+</dt><dd>Visitors in Valencia</dd></div><div data-reveal><dt class="num">13</dt><dd>Months on show</dd></div><div data-reveal><dt class="num">3</dt><dd>International festivals</dd></div>
+          </dl>
+        </section>
+    </article>
+
+    <nav class="case-plane case-plane--next case-next" aria-label="Next case study">
+      <a class="case-next__link" href="../milanuncios/">
+        <div class="case-next__text">
+          <p class="eyebrow">Next case study</p>
+          <span class="case-next__title" data-split>Milanuncios Pro</span>
+          <p class="type-role">A new channel for growth</p>
+        </div>
+        <div class="case-next__media is-cutout is-bleed-right">
+          
+
+<img src="../milanuncios/images/milanuncios-pro-device-2080.webp" srcset="../milanuncios/images/milanuncios-pro-device-640.webp 640w, ../milanuncios/images/milanuncios-pro-device-1040.webp 1040w, ../milanuncios/images/milanuncios-pro-device-1600.webp 1600w" alt sizes="(min-width: 900px) 55vw, 92vw" loading="lazy" decoding="async" width="2080" height="1720">
+        </div>
+      </a>
+    </nav>
+  </main>
+
+    <script src="../app.js" defer></script>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </body>
+</html>
