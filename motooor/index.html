@@ -1,0 +1,375 @@
+<!--
+  Motooor landing (motooor.com)
+
+  Each section's markup and texts live in its own file in kit/. Here: the
+  page's details and the addresses used in several sections.
+
+  Pre-launch version (until January 2027): no pricing and nothing that
+  sends people to the app; every call to action leads to the waitlist form
+  (kit/_waitlist.kit). At launch: import kit/_pricing.kit again (before the
+  FAQ), turn scss/pricing back on in styles.scss and point the buttons to
+  appUrl.
+-->
+
+<!-- Page -->
+
+<!-- Addresses used in several sections -->
+<!--
+  waitlistUrl: where the waitlist form sends the email (e.g. the form
+  endpoint of Loops). With "#" nothing is sent: the form just shows its
+  confirmation, as in the waitlist prototype.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motooor · It's your call</title>
+  <meta name="description" content="Motooor automates every step of planning, from shoot plan to call sheet, so you can focus on the shoot.">
+  <link rel="canonical" href="https://motooor.com/">
+  <meta name="theme-color" content="#133343">
+
+  <!-- Social cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Motooor">
+  <meta property="og:title" content="Motooor · It's your call">
+  <meta property="og:description" content="Motooor automates every step of planning, from shoot plan to call sheet, so you can focus on the shoot.">
+  <meta property="og:url" content="https://motooor.com/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!--
+    Favicons and home-screen icons. Masters: MOTOOOR/Brand Guidelines/assets/light
+    (white symbol on its dark tile). Files in production/favicon/; favicon.ico
+    (16, 32, 48) stays at the root, where browsers also look for it.
+    Android / Chrome read site.webmanifest (192 and 512); old Windows tiles read
+    the msapplication-* meta tags.
+  -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon/favicon-128x128.png">
+    <link rel="icon" type="image/png" sizes="196x196" href="favicon/favicon-196x196.png">
+    <link rel="apple-touch-icon" sizes="57x57" href="favicon/apple-touch-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="favicon/apple-touch-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="favicon/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="favicon/apple-touch-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="favicon/apple-touch-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="favicon/apple-touch-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="favicon/apple-touch-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="favicon/apple-touch-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="favicon/apple-touch-icon-167x167.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon-180x180.png">
+    <link rel="manifest" href="favicon/site.webmanifest">
+    <meta name="msapplication-TileColor" content="#00090F">
+    <meta name="msapplication-TileImage" content="favicon/mstile-144x144.png">
+    <meta name="msapplication-square70x70logo" content="favicon/mstile-70x70.png">
+    <meta name="msapplication-square150x150logo" content="favicon/mstile-150x150.png">
+    <meta name="msapplication-wide310x150logo" content="favicon/mstile-310x150.png">
+    <meta name="msapplication-square310x310logo" content="favicon/mstile-310x310.png">
+  
+
+  <!-- Open Sans, variable weight 300–600: 300 titles, 350 body ($weight-body), 600 labels -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..600&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!--
+    .js turns the scroll effects on (elements wait hidden until they enter
+    the viewport). If main-min.js never runs, the class is removed so the
+    page is never left blank.
+  -->
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () { if (!window.motooor) document.documentElement.classList.remove("js"); }, 3000);
+  </script>
+  <script src="main-min.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Header: logo and menu. Below desktop the menu opens from the button. -->
+  <header class="header" data-header>
+    <div class="header__inner">
+      <a class="header__brand" href="#top" aria-label="Motooor, back to top">
+        <!--
+          Motooor logo (wordmark), inline and drawn in currentColor.
+          Source: MOTOOOR/Brand Guidelines/assets/light/logotipo.svg (white → currentColor).
+          Its size comes from .logo (CSS).
+        -->
+        <svg class="logo" viewBox="0 0 604 128" fill="none" role="img" aria-label="Motooor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 4.5H20.0003V124.5H0V4.5ZM90.0015 4.5H110.002V124.5H90.0015V4.5ZM0 4.5H24.2704L55.0009 49.2L85.7314 4.5H110.002L55.0009 84.5L0 4.5Z" fill="currentColor"/>
+          <path d="M120.002 64.5C120.002 81.076 126.587 96.9732 138.308 108.694C150.029 120.415 165.927 127 182.503 127C199.079 127 214.977 120.415 226.698 108.694C238.419 96.9732 245.004 81.076 245.004 64.5C245.004 47.924 238.419 32.0268 226.698 20.3058C214.977 8.5848 199.079 2 182.503 2C165.927 2 150.029 8.5848 138.308 20.3058C126.587 32.0268 120.002 47.924 120.002 64.5ZM140.002 64.5C140.002 75.7717 144.48 86.5817 152.45 94.552C160.421 102.522 171.231 107 182.503 107C193.775 107 204.585 102.522 212.556 94.552C220.526 86.5817 225.004 75.7717 225.004 64.5C225.004 53.2283 220.526 42.4183 212.556 34.448C204.585 26.4777 193.775 22 182.503 22C171.231 22 160.421 26.4777 152.45 34.448C144.48 42.4183 140.002 53.2283 140.002 64.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+          <path d="M230.004 4.5H350.006L335.006 24.5H245.004L230.004 4.5ZM280.005 4.5H300.005V124.5H280.005V4.5Z" fill="currentColor"/>
+          <path d="M514.009 4.5H534.009V124.5H514.009V4.5ZM534.009 4.5H554.009C563.292 4.5 572.194 8.18749 578.758 14.7513C585.322 21.315 589.01 30.2174 589.01 39.5C589.01 48.7826 585.322 57.685 578.758 64.2487C572.194 70.8125 563.292 74.5 554.009 74.5H534.009V4.5ZM534.009 24.5V54.5H554.009C557.988 54.5 561.803 52.9196 564.616 50.1066C567.429 47.2936 569.009 43.4782 569.009 39.5C569.009 35.5218 567.429 31.7064 564.616 28.8934C561.803 26.0804 557.988 24.5 554.009 24.5H534.009ZM534.009 54.5H557.949L604 124.5H580.06L534.009 54.5Z" fill="currentColor"/>
+          <path d="M347.503 64.5C347.503 81.076 354.087 96.9732 365.808 108.694C377.528 120.415 393.425 127 410 127C426.575 127 442.472 120.415 454.192 108.694C465.913 96.9732 472.497 81.076 472.497 64.5C472.497 47.924 465.913 32.0268 454.192 20.3058C442.472 8.5848 426.575 2 410 2C393.425 2 377.528 8.5848 365.808 20.3058C354.087 32.0268 347.503 47.924 347.503 64.5ZM367.502 64.5C367.502 75.7717 371.979 86.5817 379.949 94.552C387.919 102.522 398.729 107 410 107C421.271 107 432.081 102.522 440.051 94.552C448.021 86.5817 452.498 75.7717 452.498 64.5C452.498 53.2283 448.021 42.4183 440.051 34.448C432.081 26.4777 421.271 22 410 22C398.729 22 387.919 26.4777 379.949 34.448C371.979 42.4183 367.502 53.2283 367.502 64.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+          <path d="M491.847 34.5C493.846 34.5 495.166 35.45 495.806 37.35C500.543 52.3189 501.282 68.2666 497.949 83.6092C494.616 98.9519 487.327 113.156 476.807 124.81C475.441 126.27 473.757 127 471.757 127H454.458C452.458 127 452.282 126.43 453.928 125.29C467.388 115.564 477.239 101.646 481.937 85.7182C486.634 69.7905 485.914 52.7539 479.887 37.28C479.12 35.4267 479.737 34.5 481.737 34.5H491.847ZM328.153 34.5C326.154 34.5 324.834 35.45 324.194 37.35C319.457 52.3189 318.718 68.2666 322.051 83.6092C325.384 98.9519 332.673 113.156 343.193 124.81C344.559 126.27 346.243 127 348.243 127H365.542C367.542 127 367.718 126.43 366.072 125.29C352.612 115.564 342.761 101.646 338.063 85.7182C333.366 69.7905 334.086 52.7539 340.113 37.28C340.88 35.4267 340.263 34.5 338.263 34.5H328.153Z" fill="currentColor"/>
+        </svg>
+        
+      </a>
+  
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list" role="list">
+          <li><a class="nav__link" href="#waitlist">Join</a></li>
+          <li><a class="nav__link" href="#features">Features</a></li>
+          <li><a class="nav__link" href="mailto:hello@motooor.com">Contact</a></li>
+        </ul>
+      </nav>
+  
+      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span class="burger__line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  
+
+  <main id="main">
+    <!--
+      Hero. The background video is a placeholder for now: when it is ready,
+      put video/hero.mp4 and img/hero-poster.jpg in production/, delete
+      .hero__placeholder and uncomment the <video>.
+    -->
+    <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__placeholder"></div>
+        <!--
+        <video class="hero__video" src="video/hero.mp4" poster="img/hero-poster.jpg"
+               autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1"></video>
+        -->
+        <div class="hero__tint"></div>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+    
+      <div class="hero__content">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title" data-split data-reveal="fade" style="--i: 0">It's your call</h1>
+    
+          <p class="hero__lead" data-reveal style="--i: 3">
+            <span class="hero__brand">Motooor</span> helps you build shoot plans for TV commercials.<br>
+    Organize the shots, select talent and locations, and <span class="hero__brand">Motooor</span> calculates calls and times to build your call sheet.</p>
+    
+          <div class="hero__actions" data-reveal style="--i: 6">
+            <a class="btn btn--primary" href="#waitlist">Join the waitlist</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!--
+          Waitlist (pre-launch version), right under the hero so nobody has to
+          look for it. Same form as the waitlist page (v2/development/waitlist.kit). It sends the email to $waitlistUrl
+          (index.kit); with "#" it only shows the confirmation. main.js swaps the
+          form for the confirmation, or shows the error if the email can't be sent.
+        -->
+        <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
+          <div class="container">
+            <div class="waitlist__box">
+              <div class="waitlist__head" data-reveal>
+                <h2 class="waitlist__title" id="waitlist-title">Coming in January 2027</h2>
+                <p class="waitlist__text">Join the waitlist and you’ll be the first to know when Motooor launches.</p>
+              </div>
+        
+              <div class="waitlist__body" data-reveal style="--i: 1">
+                <form class="waitlist__form" action="#" method="post" data-waitlist>
+                  <label class="sr-only" for="waitlist-email">Email</label>
+                  <input class="waitlist__field" id="waitlist-email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+                  <button class="btn btn--primary waitlist__button" type="submit">Join</button>
+                </form>
+                <p class="waitlist__done" role="status" hidden data-waitlist-done><strong>You’re on the call sheet!</strong> We’ll email you as soon as Motooor launches.</p>
+                <p class="waitlist__error" role="alert" hidden data-waitlist-error>Something went wrong. Please try again in a moment.</p>
+                <p class="waitlist__note">By submitting this form, you are accepting our <a href="privacy.html">Privacy Policy</a>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+    <!--
+              Features. Each one: text beside a still image that plays its video while
+              the pointer is on it. Files go in production/img/features/ and
+              production/video/features/; until they exist the empty frame shows.
+              Rows alternate with .feature--reverse. To add one, copy an <li>.
+            -->
+            <section class="section features" id="features" aria-labelledby="features-title">
+              <div class="container">
+                <header class="section-head">
+                  <h2 class="section-head__title" id="features-title" data-split>Features</h2>
+                  <p class="section-head__text" data-reveal style="--i: 2">A workflow that saves you time</p>
+                </header>
+            
+                <ul class="feature-list" role="list">
+                  <li class="feature">
+                    <div class="feature__text" data-reveal-group>
+                      <h3 class="feature__title" data-reveal>Easy Import</h3>
+                      <div class="feature__body" data-reveal>
+                        <p>Import a full shooting board or a batch of images at once. Motooor reads it and creates one shot for each frame.</p>
+                        <p>You can also import the whole crew list from an Excel, Numbers, CSV or PDF file.</p>
+                      </div>
+                    </div>
+                    <figure class="feature__media media" data-reveal="clip" data-video="video/features/easy-import.mp4">
+                      <img class="media__poster" src="img/features/easy-import.jpg" alt="Shooting board frames imported as shots" loading="lazy" decoding="async">
+                    </figure>
+                  </li>
+            
+                  <li class="feature feature--reverse">
+                    <div class="feature__text" data-reveal-group>
+                      <h3 class="feature__title" data-reveal>Shoot Plan Composer</h3>
+                      <div class="feature__body" data-reveal>
+                        <p>You can reorder and group shots in no time. Times adjust automatically with every change.</p>
+                        <p>The shoot plan handles multiple units and banners, each with its own timing whenever you need it.</p>
+                      </div>
+                    </div>
+                    <figure class="feature__media media" data-reveal="clip" data-video="video/features/shoot-plan-composer.mp4">
+                      <img class="media__poster" src="img/features/shoot-plan-composer.jpg" alt="Shots reordered in the shoot plan with times updating" loading="lazy" decoding="async">
+                    </figure>
+                  </li>
+            
+                  <li class="feature">
+                    <div class="feature__text" data-reveal-group>
+                      <h3 class="feature__title" data-reveal>Automatic Calls</h3>
+                      <div class="feature__body" data-reveal>
+                        <p>Motooor generates every call from the decisions made in the shoot plan, including wardrobe and make-up time for talent.</p>
+                        <p>You can set any call time before publishing.</p>
+                      </div>
+                    </div>
+                    <figure class="feature__media media" data-reveal="clip" data-video="video/features/automatic-calls.mp4">
+                      <img class="media__poster" src="img/features/automatic-calls.jpg" alt="Talent and crew calls generated from the shoot plan" loading="lazy" decoding="async">
+                    </figure>
+                  </li>
+            
+                  <li class="feature feature--reverse">
+                    <div class="feature__text" data-reveal-group>
+                      <h3 class="feature__title" data-reveal>Your Own Assistant</h3>
+                      <div class="feature__body" data-reveal>
+                        <p>Project Status works alongside you, spotting missing information, overlapping times, or any other issue.</p>
+                        <p>It works like a checklist for a complete call sheet.</p>
+                      </div>
+                    </div>
+                    <figure class="feature__media media" data-reveal="clip" data-video="video/features/project-status.mp4">
+                      <img class="media__poster" src="img/features/project-status.jpg" alt="Project Status showing what's left to check" loading="lazy" decoding="async">
+                    </figure>
+                  </li>
+                </ul>
+              </div>
+            </section>
+            
+    <!--
+                  Testimonials from the beta testers. To add one, copy an <li>; with a
+                  third quote, change $quote-cols in scss/_quotes.scss to 4.
+                -->
+                <section class="section quotes" aria-labelledby="quotes-title">
+                  <div class="container">
+                    <header class="section-head">
+                      <h2 class="section-head__title" id="quotes-title" data-split>What our beta testers say</h2>
+                    </header>
+                
+                    <ul class="quotes__list" role="list" data-reveal-group>
+                      <li class="quotes__item" data-reveal>
+                        <figure class="quote">
+                          <blockquote class="quote__text"><p>What used to take me 40 minutes by hand, Motooor does in 20 seconds.</p></blockquote>
+                          <figcaption class="quote__author">
+                            <cite class="quote__name">Jose Calero, 1st AD</cite>
+                            <span class="quote__role">Best AD 2026 · APCP</span>
+                          </figcaption>
+                        </figure>
+                      </li>
+                      <li class="quotes__item" data-reveal>
+                        <figure class="quote">
+                          <blockquote class="quote__text"><p>Uploading the shooting board and getting the plan built for you is amazing.</p></blockquote>
+                          <figcaption class="quote__author">
+                            <cite class="quote__name">Inés Sorlat, 1st AD</cite>
+                          </figcaption>
+                        </figure>
+                      </li>
+                    </ul>
+                  </div>
+                </section>
+                
+    <!--
+                      FAQ, pre-launch version: questions about the launch. The questions about
+                      the product are kept in kit/_faq-product.kit for later.
+                      One answer open at a time (name="faq"); the one with "open" starts open.
+                      To add a question, copy a <details>.
+                    -->
+                    <section class="section faq" id="faq" aria-labelledby="faq-title">
+                      <div class="container">
+                        <header class="section-head">
+                          <h2 class="section-head__title" id="faq-title" data-split>Frequently asked questions</h2>
+                          <p class="section-head__text" data-reveal style="--i: 2">If you have any other question, please <a href="mailto:hello@motooor.com">let us know</a>!</p>
+                        </header>
+                    
+                        <div class="grid">
+                          <div class="faq__list" data-reveal-group>
+                            <details class="faq-item" name="faq" open data-reveal>
+                              <summary class="faq-item__question">Who is Motooor for?</summary>
+                              <p class="faq-item__answer">Motooor is made for assistant directors and the production companies they work with on TV commercials.</p>
+                            </details>
+                    
+                            <details class="faq-item" name="faq" data-reveal>
+                              <summary class="faq-item__question">When does Motooor launch?</summary>
+                              <p class="faq-item__answer">In January 2027. Everyone on the waitlist will get an email the day it goes live.</p>
+                            </details>
+                    
+                            <details class="faq-item" name="faq" data-reveal>
+                              <summary class="faq-item__question">How much will it cost?</summary>
+                              <p class="faq-item__answer">We’ll announce pricing at launch, together with a launch discount. Join the waitlist to hear about it first.</p>
+                            </details>
+                    
+                            <details class="faq-item" name="faq" data-reveal>
+                              <summary class="faq-item__question">Which languages is Motooor available in?</summary>
+                              <p class="faq-item__answer">Motooor launches in English and Spanish.</p>
+                            </details>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                    
+  </main>
+
+  <!--
+    Footer: logo with the claim and social links, then a hairline with the
+    copyright and the privacy policy.
+  -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="lockup" href="#top" aria-label="Motooor, back to top">
+          <!--
+            Motooor logo with the claim ("It's your call"), inline and drawn in currentColor.
+            Source: MOTOOOR/Brand Guidelines/assets/light/logotipo+claim.svg (white → currentColor).
+            The claim is drawn as paths, so it needs no font. Its size comes from .lockup (CSS).
+          -->
+          <svg class="logo logo--claim" viewBox="0 0 622 208" fill="none" role="img" aria-label="Motooor. It's your call" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.19995 12.5H29.2003V132.5H9.19995V12.5ZM99.2014 12.5H119.202V132.5H99.2014V12.5ZM9.19995 12.5H33.4704L64.2009 57.2L94.9314 12.5H119.202L64.2009 92.5L9.19995 12.5Z" fill="currentColor"/>
+            <path d="M129.202 72.5C129.202 89.076 135.787 104.973 147.508 116.694C159.229 128.415 175.127 135 191.703 135C208.279 135 224.177 128.415 235.898 116.694C247.619 104.973 254.204 89.076 254.204 72.5C254.204 55.924 247.619 40.0268 235.898 28.3058C224.177 16.5848 208.279 10 191.703 10C175.127 10 159.229 16.5848 147.508 28.3058C135.787 40.0268 129.202 55.924 129.202 72.5ZM149.202 72.5C149.202 83.7717 153.68 94.5817 161.65 102.552C169.621 110.522 180.431 115 191.703 115C202.975 115 213.785 110.522 221.755 102.552C229.726 94.5817 234.204 83.7717 234.204 72.5C234.204 61.2283 229.726 50.4183 221.755 42.448C213.785 34.4777 202.975 30 191.703 30C180.431 30 169.621 34.4777 161.65 42.448C153.68 50.4183 149.202 61.2283 149.202 72.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+            <path d="M239.204 12.5H359.206L344.206 32.5H254.204L239.204 12.5ZM289.205 12.5H309.205V132.5H289.205V12.5Z" fill="currentColor"/>
+            <path d="M523.208 12.5H543.209V132.5H523.208V12.5ZM543.209 12.5H563.209C572.492 12.5 581.394 16.1875 587.958 22.7513C594.522 29.315 598.21 38.2174 598.21 47.5C598.21 56.7826 594.522 65.685 587.958 72.2487C581.394 78.8125 572.492 82.5 563.209 82.5H543.209V12.5ZM543.209 32.5V62.5H563.209C567.187 62.5 571.003 60.9196 573.816 58.1066C576.629 55.2936 578.209 51.4782 578.209 47.5C578.209 43.5218 576.629 39.7064 573.816 36.8934C571.003 34.0804 567.187 32.5 563.209 32.5H543.209ZM543.209 62.5H567.149L613.2 132.5H589.26L543.209 62.5Z" fill="currentColor"/>
+            <path d="M356.703 72.5C356.703 89.076 363.287 104.973 375.008 116.694C386.728 128.415 402.625 135 419.2 135C435.775 135 451.672 128.415 463.392 116.694C475.113 104.973 481.697 89.076 481.697 72.5C481.697 55.924 475.113 40.0268 463.392 28.3058C451.672 16.5848 435.775 10 419.2 10C402.625 10 386.728 16.5848 375.008 28.3058C363.287 40.0268 356.703 55.924 356.703 72.5ZM376.702 72.5C376.702 83.7717 381.179 94.5817 389.149 102.552C397.119 110.522 407.929 115 419.2 115C430.471 115 441.281 110.522 449.251 102.552C457.221 94.5817 461.698 83.7717 461.698 72.5C461.698 61.2283 457.221 50.4183 449.251 42.448C441.281 34.4777 430.471 30 419.2 30C407.929 30 397.119 34.4777 389.149 42.448C381.179 50.4183 376.702 61.2283 376.702 72.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+            <path d="M501.047 42.5C503.046 42.5 504.366 43.45 505.006 45.35C509.743 60.3189 510.482 76.2666 507.149 91.6092C503.816 106.952 496.527 121.156 486.007 132.81C484.641 134.27 482.957 135 480.957 135H463.658C461.658 135 461.482 134.43 463.128 133.29C476.587 123.564 486.439 109.646 491.136 93.7182C495.834 77.7905 495.114 60.7539 489.087 45.28C488.32 43.4267 488.937 42.5 490.937 42.5H501.047ZM337.353 42.5C335.353 42.5 334.034 43.45 333.394 45.35C328.657 60.3189 327.918 76.2666 331.251 91.6092C334.584 106.952 341.873 121.156 352.393 132.81C353.759 134.27 355.443 135 357.443 135H374.742C376.742 135 376.918 134.43 375.272 133.29C361.812 123.564 351.961 109.646 347.263 93.7182C342.565 77.7905 343.286 60.7539 349.313 45.28C350.08 43.4267 349.463 42.5 347.463 42.5H337.353Z" fill="currentColor"/>
+            <path d="M9.27344 202V150.602H15.25V202H9.27344ZM48.168 202H42.1562V155.875H25.9844V150.602H64.2695V155.875H48.168V202ZM78.7656 150.602L79.293 151.375C78.8711 153.086 78.332 154.926 77.6758 156.895C77.0195 158.84 76.3047 160.785 75.5312 162.73C74.7578 164.676 73.9844 166.504 73.2109 168.215H68.9219C69.2734 166.879 69.625 165.449 69.9766 163.926C70.3516 162.402 70.7031 160.855 71.0312 159.285C71.3594 157.715 71.6523 156.191 71.9102 154.715C72.1914 153.238 72.4258 151.867 72.6133 150.602H78.7656ZM119.277 188.324C119.277 191.371 118.516 193.973 116.992 196.129C115.492 198.262 113.383 199.891 110.664 201.016C107.945 202.141 104.746 202.703 101.066 202.703C99.1211 202.703 97.2812 202.609 95.5469 202.422C93.8125 202.234 92.2188 201.965 90.7656 201.613C89.3125 201.262 88.0352 200.828 86.9336 200.312V194.582C88.6914 195.309 90.8359 195.988 93.3672 196.621C95.8984 197.23 98.5469 197.535 101.312 197.535C103.891 197.535 106.07 197.195 107.852 196.516C109.633 195.812 110.98 194.816 111.895 193.527C112.832 192.215 113.301 190.645 113.301 188.816C113.301 187.059 112.914 185.594 112.141 184.422C111.367 183.227 110.078 182.148 108.273 181.188C106.492 180.203 104.055 179.16 100.961 178.059C98.7812 177.285 96.8594 176.441 95.1953 175.527C93.5312 174.59 92.1367 173.535 91.0117 172.363C89.8867 171.191 89.0312 169.832 88.4453 168.285C87.8828 166.738 87.6016 164.969 87.6016 162.977C87.6016 160.234 88.293 157.891 89.6758 155.945C91.082 153.977 93.0156 152.477 95.4766 151.445C97.9609 150.391 100.809 149.863 104.02 149.863C106.762 149.863 109.293 150.121 111.613 150.637C113.957 151.152 116.102 151.844 118.047 152.711L116.184 157.844C114.332 157.07 112.363 156.426 110.277 155.91C108.215 155.395 106.082 155.137 103.879 155.137C101.676 155.137 99.8125 155.465 98.2891 156.121C96.7891 156.754 95.6406 157.656 94.8438 158.828C94.0469 160 93.6484 161.395 93.6484 163.012C93.6484 164.816 94.0234 166.316 94.7734 167.512C95.5469 168.707 96.7656 169.773 98.4297 170.711C100.117 171.625 102.344 172.586 105.109 173.594C108.133 174.695 110.699 175.867 112.809 177.109C114.918 178.328 116.523 179.828 117.625 181.609C118.727 183.367 119.277 185.605 119.277 188.324Z" fill="currentColor"/>
+            <path d="M200.5 176.371L214.176 150.602H220.609L203.488 182.066V202H197.512V182.348L180.355 150.602H186.895L200.5 176.371ZM275.254 176.23C275.254 180.191 274.75 183.801 273.742 187.059C272.734 190.293 271.234 193.082 269.242 195.426C267.273 197.746 264.824 199.539 261.895 200.805C258.965 202.07 255.566 202.703 251.699 202.703C247.715 202.703 244.234 202.07 241.258 200.805C238.305 199.539 235.844 197.734 233.875 195.391C231.93 193.047 230.465 190.246 229.48 186.988C228.52 183.73 228.039 180.121 228.039 176.16C228.039 170.91 228.906 166.305 230.641 162.344C232.375 158.383 235 155.301 238.516 153.098C242.055 150.895 246.484 149.793 251.805 149.793C256.891 149.793 261.168 150.883 264.637 153.062C268.129 155.242 270.766 158.312 272.547 162.273C274.352 166.211 275.254 170.863 275.254 176.23ZM234.332 176.23C234.332 180.59 234.953 184.363 236.195 187.551C237.438 190.738 239.336 193.199 241.891 194.934C244.469 196.668 247.738 197.535 251.699 197.535C255.684 197.535 258.941 196.668 261.473 194.934C264.027 193.199 265.914 190.738 267.133 187.551C268.352 184.363 268.961 180.59 268.961 176.23C268.961 169.598 267.566 164.418 264.777 160.691C262.012 156.941 257.688 155.066 251.805 155.066C247.82 155.066 244.539 155.922 241.961 157.633C239.383 159.344 237.461 161.781 236.195 164.945C234.953 168.086 234.332 171.848 234.332 176.23ZM328.598 150.602V183.859C328.598 187.492 327.859 190.727 326.383 193.562C324.93 196.398 322.727 198.637 319.773 200.277C316.82 201.895 313.117 202.703 308.664 202.703C302.312 202.703 297.473 200.98 294.145 197.535C290.84 194.09 289.188 189.484 289.188 183.719V150.602H295.199V183.895C295.199 188.254 296.348 191.617 298.645 193.984C300.965 196.352 304.422 197.535 309.016 197.535C312.156 197.535 314.723 196.973 316.715 195.848C318.73 194.699 320.219 193.105 321.18 191.066C322.164 189.004 322.656 186.625 322.656 183.93V150.602H328.598ZM359.125 150.602C363.344 150.602 366.824 151.129 369.566 152.184C372.332 153.215 374.395 154.797 375.754 156.93C377.113 159.062 377.793 161.781 377.793 165.086C377.793 167.805 377.301 170.078 376.316 171.906C375.332 173.711 374.043 175.176 372.449 176.301C370.855 177.426 369.156 178.293 367.352 178.902L381.449 202H374.488L361.902 180.555H351.215V202H345.238V150.602H359.125ZM358.773 155.77H351.215V175.492H359.371C363.566 175.492 366.648 174.637 368.617 172.926C370.609 171.215 371.605 168.695 371.605 165.367C371.605 161.875 370.551 159.402 368.441 157.949C366.355 156.496 363.133 155.77 358.773 155.77Z" fill="currentColor"/>
+            <path d="M469.43 155.137C466.594 155.137 464.039 155.629 461.766 156.613C459.516 157.574 457.594 158.98 456 160.832C454.43 162.66 453.223 164.875 452.379 167.477C451.535 170.078 451.113 173.008 451.113 176.266C451.113 180.578 451.781 184.328 453.117 187.516C454.477 190.68 456.492 193.129 459.164 194.863C461.859 196.598 465.223 197.465 469.254 197.465C471.551 197.465 473.707 197.277 475.723 196.902C477.762 196.504 479.742 196.012 481.664 195.426V200.629C479.789 201.332 477.82 201.848 475.758 202.176C473.695 202.527 471.246 202.703 468.41 202.703C463.184 202.703 458.812 201.625 455.297 199.469C451.805 197.289 449.18 194.219 447.422 190.258C445.688 186.297 444.82 181.621 444.82 176.23C444.82 172.34 445.359 168.789 446.438 165.578C447.539 162.344 449.133 159.555 451.219 157.211C453.328 154.867 455.906 153.062 458.953 151.797C462.023 150.508 465.539 149.863 469.5 149.863C472.102 149.863 474.609 150.121 477.023 150.637C479.438 151.152 481.617 151.891 483.562 152.852L481.172 157.914C479.531 157.164 477.727 156.52 475.758 155.98C473.812 155.418 471.703 155.137 469.43 155.137ZM528.047 202L521.719 185.688H501.117L494.824 202H488.777L508.887 150.391H514.266L534.234 202H528.047ZM519.926 180.379L513.914 164.172C513.773 163.75 513.539 163.059 513.211 162.098C512.906 161.137 512.59 160.141 512.262 159.109C511.934 158.078 511.664 157.246 511.453 156.613C511.219 157.574 510.961 158.535 510.68 159.496C510.422 160.434 510.164 161.312 509.906 162.133C509.648 162.93 509.426 163.609 509.238 164.172L503.121 180.379H519.926ZM544.371 202V150.602H550.348V196.656H573.164V202H544.371ZM584.988 202V150.602H590.965V196.656H613.781V202H584.988Z" fill="currentColor"/>
+          </svg>
+          
+        </a>
+        <ul class="social" role="list">
+          <li><a class="social__link social__link--linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"></a></li>
+          <li><a class="social__link social__link--instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"></a></li>
+          <li><a class="social__link social__link--x" href="#" target="_blank" rel="noopener" aria-label="X"></a></li>
+          <li><a class="social__link social__link--youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube"></a></li>
+        </ul>
+      </div>
+  
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 Motooor. All rights reserved</p>
+        <a class="footer__link" href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>
