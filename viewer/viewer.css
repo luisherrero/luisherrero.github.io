@@ -1598,8 +1598,7 @@ button {
 /* pages in the bar */
 /* the bar, open: this wide at most… */
 /* …and this from the screen's sides at least */
-/* its foot over the viewport's, open and icons only… */
-/* …on iPhone / iPad: Safari ends the viewport 16px over its floating controls, so the bar goes a little under that line, 8px over them (plus the safe area, for the web app on the home screen) */
+/* its foot over the viewport's (plus the safe area: the web app on the home screen), open and icons only. Safari and Chrome on iOS end the viewport right over their own controls, so the bar sits close to them */
 /* open: inside its border (bar 60 tall) */
 /* a page, open: its box (the open page's fill)… */
 /* …its icon… */
@@ -1785,8 +1784,8 @@ button {
   /* Pages with the navigation bar: room for it under the © line */
 }
 .viewer__footer:has(~ .tabbar) {
-  height: calc(160px + env(safe-area-inset-bottom));
-  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  height: calc(144px + env(safe-area-inset-bottom));
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 
 /* Hidden but read by screen readers */
@@ -1945,7 +1944,7 @@ button {
 */
 .tabbar {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
   left: 50%;
   z-index: 30;
   display: flex;
@@ -2017,13 +2016,6 @@ button {
   --icon-size: 36px;
 }
 
-/* iPhone / iPad (only WebKit on iOS has -webkit-touch-callout): right over
-   Safari's floating controls, see $vw-tabbar-bottom-ios */
-@supports (-webkit-touch-callout: none) {
-  .tabbar {
-    bottom: calc(-8px + env(safe-area-inset-bottom));
-  }
-}
 /* Home, at the foot: the theme, light or dark, over the © line; the current one filled */
 .themes {
   display: flex;
