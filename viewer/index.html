@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <!--
+  Shared head of the viewer pages; each page sets its title first (Kit
+  variable "title"). JS: viewer-min.js (CodeKit builds it from viewer.js;
+  the viewer does not load the app's app.js). Theme: the system's (light /
+  dark) until the menu's switch picks one, kept in this browser; the
+  inline script sets it before the page paints (no flash).
+-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MOTOOOR · Call sheet - Intro</title>
+  <meta name="theme-color" content="#f7f8f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161b1e" media="(prefers-color-scheme: dark)">
+  <!--
+  Favicons and home-screen icons (masters: MOTOOOR/Assets, from _isotipo.svg).
+  Files in production/viewer/images/favicon/ (the viewer folder stays self-contained). Android / Chrome read site.webmanifest (192 and 512);
+  old Windows tiles read the msapplication-* meta tags.
+-->
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="images/favicon/favicon-128x128.png">
+  <link rel="icon" type="image/png" sizes="196x196" href="images/favicon/favicon-196x196.png">
+  <link rel="apple-touch-icon" sizes="57x57" href="images/favicon/apple-touch-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="images/favicon/apple-touch-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="images/favicon/apple-touch-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="images/favicon/apple-touch-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="images/favicon/apple-touch-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="images/favicon/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="images/favicon/apple-touch-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="images/favicon/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="images/favicon/apple-touch-icon-167x167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="images/favicon/site.webmanifest">
+  <meta name="msapplication-TileColor" content="#F1F1F1">
+  <meta name="msapplication-TileImage" content="images/favicon/mstile-144x144.png">
+  <meta name="msapplication-square70x70logo" content="images/favicon/mstile-70x70.png">
+  <meta name="msapplication-square150x150logo" content="images/favicon/mstile-150x150.png">
+  <meta name="msapplication-wide310x150logo" content="images/favicon/mstile-310x150.png">
+  <meta name="msapplication-square310x310logo" content="images/favicon/mstile-310x310.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+  <script>try { var t = localStorage.getItem("motooor-viewer-theme"); if (t) { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}</script>
+  <link rel="stylesheet" href="viewer.css">
+  <script src="viewer-min.js" defer></script>
+
+</head>
+
+<!--
+  Intro (Figma › Viewer › Intro): the first page of the call sheet, the
+  password. A card in the middle of the screen: logo, title, how to get in,
+  the password field, Open call sheet and a note. Prototype: any password
+  opens Home (home.html; viewer.js "Intro"). CSS: _intro.scss.
+-->
+<body class="viewer viewer--intro">
+
+  <main class="intro">
+    <form class="intro__card" data-intro>
+      <span class="intro__logo" role="img" aria-label="Motooor"></span>
+      <div class="intro__text">
+        <h1>Online call sheet</h1>
+        <p>Please enter the password<br>provided by the production team.</p>
+      </div>
+      <input class="intro__field" type="password" name="password" autocomplete="current-password" aria-label="Password" required autofocus>
+      <button class="intro__submit" type="submit">Open call sheet</button>
+      <p class="intro__note">You'll stay signed-in<br>on this device for 3 days.</p>
+    </form>
+  </main>
+
+  <footer class="viewer__footer">© Motooor 2026</footer>
+
+
+</body>
+</html>
